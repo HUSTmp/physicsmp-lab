@@ -49,20 +49,7 @@
   }
   .brand-text strong{display:block;font-size:17px;letter-spacing:.5px;line-height:1.1}
   .brand-text span{display:block;font-size:11px;color:var(--muted);letter-spacing:1.4px;margin-top:4px}
-  .tabs{display:flex;gap:6px;align-items:center;flex:1;justify-content:center}
-  .tab{
-    display:flex;align-items:center;gap:9px;border:1px solid transparent;
-    background:transparent;color:var(--muted);padding:8px 14px;border-radius:10px;
-    font-size:13.5px;cursor:pointer;transition:.18s;white-space:nowrap;
-  }
-  .tab .num{font-family:var(--mono);font-size:10px;color:var(--dim);letter-spacing:.5px}
-  .tab:hover{color:var(--text);background:rgba(255,255,255,.04)}
-  .tab.active{
-    color:var(--text);background:rgba(44,199,232,.10);
-    border-color:rgba(44,199,232,.28);box-shadow:0 0 20px rgba(44,199,232,.08) inset;
-  }
-  .tab.active .num{color:var(--cyan)}
-  .top-actions{display:flex;align-items:center;gap:10px;min-width:200px;justify-content:flex-end}
+  .top-actions{margin-left:auto;display:flex;align-items:center;gap:10px;min-width:200px;justify-content:flex-end}
   .pill{
     display:inline-flex;align-items:center;gap:7px;font-size:11px;color:#b8c8d4;
     border:1px solid var(--line);background:rgba(255,255,255,.03);
@@ -117,13 +104,6 @@
     letter-spacing:.4px;pointer-events:none;font-family:var(--mono);
   }
   .kbd-hint b{color:var(--muted);font-weight:600}
-  .flash{
-    position:absolute;left:50%;top:48%;transform:translate(-50%,-50%) scale(.9);
-    z-index:3;font-family:var(--mono);font-size:42px;font-weight:700;color:var(--mint);
-    text-shadow:0 0 30px rgba(91,226,176,.55);opacity:0;pointer-events:none;
-    transition:opacity .18s ease, transform .18s ease;letter-spacing:1px;
-  }
-  .flash.show{opacity:1;transform:translate(-50%,-50%) scale(1)}
 
   /* ---------- 图表 ---------- */
   .graph-card{grid-column:1;grid-row:2;display:flex;flex-direction:column;background:linear-gradient(180deg,#0a1724,#08131e)}
@@ -133,21 +113,12 @@
   }
   .graph-head h2{margin:0;font-size:12.5px;font-weight:600;letter-spacing:.4px;white-space:nowrap}
   .graph-head .gh-sub{font-size:10px;color:var(--dim);letter-spacing:.3px;white-space:nowrap}
-  .legend{display:flex;align-items:center;gap:12px;margin-left:auto;font-size:10px;color:var(--muted);white-space:nowrap}
-  .legend i{display:inline-block;width:14px;height:3px;border-radius:2px;margin-right:5px;vertical-align:2px}
-  .legend .la i{background:var(--a);height:6px;opacity:.55}
-  .legend .lb i{background:var(--b);height:2px}
   .g-badge{
     display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:11px;
     color:var(--mint);border:1px solid rgba(91,226,176,.22);background:rgba(91,226,176,.05);
     padding:4px 8px;border-radius:6px;white-space:nowrap;
   }
   .g-badge .dot{width:5px;height:5px;background:var(--mint)}
-  .csv-btn{
-    border:1px solid var(--line);background:transparent;color:var(--muted);font-size:10px;
-    padding:4px 8px;border-radius:6px;cursor:pointer;white-space:nowrap;
-  }
-  .csv-btn:hover{color:var(--text);border-color:var(--line2)}
   .graph-body{flex:1;display:grid;grid-template-columns:minmax(0,1fr);min-height:0}
   .graph-canvas-wrap{position:relative;min-height:0}
   #graph{position:absolute;inset:0;width:100%;height:100%;display:block}
@@ -170,13 +141,6 @@
   }
   input[type=range].amber::-webkit-slider-runnable-track{background:linear-gradient(90deg,rgba(255,180,84,.75),rgba(255,180,84,.28))}
   input[type=range].amber::-webkit-slider-thumb{border-color:var(--amber);box-shadow:0 0 0 4px rgba(255,180,84,.10),0 0 16px rgba(255,180,84,.30)}
-  .segmented{display:flex;background:rgba(255,255,255,.035);border:1px solid var(--line);border-radius:9px;padding:3px;gap:2px}
-  .segmented button{
-    border:0;background:transparent;color:var(--muted);font-size:11.5px;padding:6px 11px;
-    border-radius:6px;cursor:pointer;transition:.16s;white-space:nowrap;
-  }
-  .segmented button:hover{color:var(--text)}
-  .segmented button.active{background:rgba(44,199,232,.16);color:#d9faff;box-shadow:0 0 12px rgba(44,199,232,.10) inset}
   .btn-row{display:flex;gap:8px;align-items:center}
   .btn{
     border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--text);
@@ -207,14 +171,12 @@
     .brand{min-width:210px}
     .brand-text span{display:none}
     .top-actions{min-width:auto}
-    .legend .gh-sub{display:none}
   }
   @media (max-width:980px){
     html,body{overflow:auto}
     #app{height:auto;min-height:100dvh}
     .topbar{flex-wrap:wrap;height:auto;flex:0 0 auto;padding:10px 14px;gap:10px}
     .brand{min-width:0;flex:1}
-    .tabs{order:3;width:100%;justify-content:flex-start;overflow-x:auto;padding-bottom:2px}
     .top-actions{min-width:0}
     main{display:flex;flex-direction:column;height:auto}
     .stage-card{height:56vw;min-height:320px}
@@ -229,14 +191,12 @@
   .graph-head{flex:0 0 52px;gap:16px;padding:0 20px}
   .graph-head h2{font-size:18px}
   .graph-head .gh-sub{font-size:14px}
-  .legend{font-size:15px;gap:20px}
-  .csv-btn{font-size:14px;padding:6px 10px}
   .ctrl-label{font-size:14px}.ctrl-label output{font-size:20px}
-  .segmented button,.btn{font-size:15px}.hint-line{font-size:13px}
+  .btn{font-size:15px}.hint-line{font-size:13px}
   .stage-top h1{font-size:27px}.stage-top p{font-size:16px}
   .stage-caption[hidden]{display:none}
   @media(max-width:980px){main{flex:0 0 auto}.stage-card,.graph-card,.controls{flex-shrink:0}.graph-card{height:300px}.hint-line{white-space:normal}}
-  @media(max-width:680px){.graph-head{flex-wrap:wrap;flex-basis:auto;min-height:68px;padding:10px 12px;gap:8px}.graph-head h2{font-size:16px}.graph-head .gh-sub{display:none}.legend{font-size:12px;gap:10px}.csv-btn{font-size:12px}.hint-line{width:100%}.controls .ctrl-group.grow{flex:1 0 100%}.topbar .tabs{flex:1 0 100%;justify-content:space-between}.tab{padding:8px 10px;gap:6px}.brand-text strong{white-space:nowrap}.top-actions{flex-shrink:0}.stage-top{left:16px;top:16px;max-width:calc(100% - 32px)}.stage-top h1{font-size:21px}.stage-badge{right:14px;top:auto;bottom:14px;font-size:11px}}
+  @media(max-width:680px){.graph-head{flex-wrap:wrap;flex-basis:auto;min-height:68px;padding:10px 12px;gap:8px}.graph-head h2{font-size:16px}.graph-head .gh-sub{display:none}.hint-line{width:100%}.controls .ctrl-group.grow{flex:1 0 100%}.brand-text strong{white-space:nowrap}.top-actions{flex-shrink:0}.stage-top{left:16px;top:16px;max-width:calc(100% - 32px)}.stage-top h1{font-size:21px}.stage-badge{right:14px;top:auto;bottom:14px;font-size:11px}}
 
 
   /* Experiment and its controls on top; full-width force graph below. */
@@ -246,7 +206,6 @@
     .controls{grid-column:2;grid-row:1;flex-direction:column;align-items:stretch;justify-content:center;gap:26px;padding:25px 22px}
     .controls .ctrl-group,.controls .ctrl-group.grow{flex:0 0 auto;width:100%;gap:12px}
     .controls .hint-line{white-space:normal;line-height:1.8;margin-top:4px}
-    .controls .segmented{width:100%}.controls .segmented button{flex:1;padding:8px}
     .controls .btn-row{display:flex;gap:10px}.controls .btn.primary{flex:1}
     .graph-card{grid-column:1 / -1;grid-row:2}
   }
@@ -315,10 +274,6 @@
         <span>牛顿第三定律 · 互动实验室</span>
       </div>
     </div>
-    <nav class="tabs" id="tabs">
-      <button class="tab active" data-mode="pull"><span class="num">01</span><span>对拉实验</span></button>
-      <button class="tab" data-mode="tug"><span class="num">02</span><span>拔河</span></button>
-    </nav>
     <div class="top-actions">
       <span class="pill"><i class="dot"></i>离线课堂版</span>
       <button class="icon-btn" id="btnFull" title="全屏（F）" aria-label="全屏">⛶</button>
@@ -330,12 +285,11 @@
     <section class="card stage-card" id="stageCard">
       <canvas id="stage"></canvas>
       <div class="stage-top">
-        <div class="overline" id="stageOverline">MODULE 01 · 对拉实验</div>
-        <h1 id="stageTitle">两把测力计，谁拉谁？</h1>
-        <p id="stageSub">改变“谁先发力”，读数会变吗？</p>
+        <div class="overline" id="stageOverline">拔河实验</div>
+        <h1 id="stageTitle">拉力一样大，为什么有输赢？</h1>
+        <p id="stageSub">改变用力程度和地面条件，看看谁会被拖动。</p>
       </div>
-      <div class="stage-badge" id="stageBadge"><i class="b-dot"></i><span id="stageBadgeText">等待对拉</span></div>
-      <div class="flash" id="flash">0.0 N</div>
+      <div class="stage-badge" id="stageBadge"><i class="b-dot"></i><span id="stageBadgeText">拖动滑块开始</span></div>
       <div class="stage-caption" id="stageCaption"></div>
 
     </section>
@@ -343,13 +297,8 @@
 <!-- ================= 图表 ================= -->
     <section class="card graph-card">
       <div class="graph-head">
-        <h2 id="graphTitle">实时数据 · F–t 曲线</h2>
-        <span class="gh-sub" id="graphSub">向右为正，两力关于零线对称</span>
-        <div class="legend" id="graphLegend">
-          <span class="la"><i></i>B 对 A（＋）</span>
-          <span class="lb"><i></i>A 对 B（−）</span>
-        </div>
-        <button class="csv-btn" id="btnCsv">导出 CSV</button>
+        <h2 id="graphTitle">地面支撑上限与实际拉力</h2>
+        <span class="gh-sub" id="graphSub">色条：最大静摩擦 · 虚线：实际绳拉力</span>
       </div>
       <div class="graph-body">
         <div class="graph-canvas-wrap"><canvas id="graph"></canvas></div>
@@ -357,27 +306,7 @@
     </section>
 
     <!-- ================= 控制条 ================= -->
-    <section class="card controls" id="controls">
-      <div class="ctrl-group grow">
-        <div class="ctrl-label"><span>拉力</span><output id="tensionOut">4.0 N</output></div>
-        <input id="tension" type="range" min="0" max="10" step="0.1" value="4" aria-label="拉力">
-      </div>
-      <div class="ctrl-group">
-        <div class="ctrl-label"><span>谁先发力</span></div>
-        <div class="segmented" id="whoSeg">
-          <button data-who="a">A 先</button>
-          <button data-who="both" class="active">同时</button>
-          <button data-who="b">B 先</button>
-        </div>
-      </div>
-      <div class="ctrl-group">
-        <div class="ctrl-label"><span>动作</span></div>
-        <div class="btn-row">
-          <button class="btn primary" id="btnPull">开始拉</button>
-          <button class="btn icon" id="btnReset" title="重置（R）" aria-label="重置">↺</button>
-        </div>
-      </div>
-      <div class="hint-line">提示：先预测，再拉；改变条件，重复一次。</div>
+    <section class="card controls tug-controls" id="controls">
     </section>
   </main>
 </div>
@@ -400,7 +329,6 @@
   };
 
   const $ = (s, r = document) => r.querySelector(s);
-  const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
   const lerp = (a, b, t) => a + (b - a) * t;
   const damp = (cur, target, lambda, dt) => lerp(cur, target, 1 - Math.exp(-lambda * dt));
@@ -478,25 +406,11 @@
      1. 状态
   ============================================================ */
   const S = {
-    mode: 'pull',
     paused: false,
     now: 0,
     last: 0,
     dt: 0,
     uiClock: 0,
-
-    // 对拉
-    tension: 0,
-    target: 4,
-    phase: 'idle',             // idle | pulling | released
-    who: 'both',
-    simT: 0,
-    releaseAt: -1,
-    rigShift: 0,
-    motion: null,              // { t, v, offset }
-    history: [{ t: 0, f: 0 }],
-    lastHist: 0,
-    flashTimer: 0,
 
     // 拔河
     effort: 0,               // 由用力程度换算的内部加载量（N），受地面支撑限制
@@ -544,16 +458,9 @@
      3. UI 辅助
   ============================================================ */
   const els = {
-    overline: $('#stageOverline'),
-    title: $('#stageTitle'),
-    sub: $('#stageSub'),
     badge: $('#stageBadge'),
     badgeText: $('#stageBadgeText'),
     caption: $('#stageCaption'),
-    flash: $('#flash'),
-    graphTitle: $('#graphTitle'),
-    graphSub: $('#graphSub'),
-    graphLegend: $('#graphLegend'),
     controls: $('#controls')
   };
 
@@ -568,24 +475,9 @@
   }
 
   function setCaption(str) {
-    els.caption.hidden = !str || S.mode === 'pull';
+    els.caption.hidden = !str;
     if (els.caption.textContent !== str) els.caption.textContent = str;
   }
-
-  function flash(str, color) {
-    els.flash.textContent = str;
-    els.flash.style.color = color || C.mint;
-    els.flash.classList.add('show');
-    clearTimeout(S.flashTimer);
-    S.flashTimer = setTimeout(() => els.flash.classList.remove('show'), 900);
-  }
-
-  function setGraphHead(title, sub, legendHtml, badge) {
-    els.graphTitle.textContent = title;
-    els.graphSub.textContent = sub || '';
-    els.graphLegend.innerHTML = legendHtml || '';
-  }
-
 
   /* ============================================================
      4. 背景 / 桌面
@@ -618,305 +510,7 @@
   }
 
   /* ============================================================
-     5. 弹簧测力计
-  ============================================================ */
-  function drawReadoutPill(ctx, cx, cy, label, val, color) {
-    const w = 168, h = 56;
-    ctx.save();
-    ctx.shadowColor = 'rgba(0,0,0,.45)';
-    ctx.shadowBlur = 14;
-    ctx.shadowOffsetY = 6;
-    rr(ctx, cx - w / 2, cy - h / 2, w, h, 14);
-    ctx.fillStyle = 'rgba(9,20,31,.94)';
-    ctx.fill();
-    ctx.restore();
-    rr(ctx, cx - w / 2, cy - h / 2, w, h, 14);
-    ctx.strokeStyle = 'rgba(255,255,255,.14)';
-    ctx.lineWidth = 1;
-    ctx.stroke();
-
-    ctx.save();
-    ctx.fillStyle = color;
-    ctx.globalAlpha = .9;
-    rr(ctx, cx - w / 2 + 9, cy - h / 2 + 9, 3.5, h - 18, 2);
-    ctx.fill();
-    ctx.restore();
-
-    text(ctx, label + ' 示数', cx - w / 2 + 21, cy - 10, { size: 9.5, color: C.muted });
-    text(ctx, fmt1(val), cx - w / 2 + 21, cy + 12, { size: 27, weight: 700, color: '#f2fbff', font: MONO });
-    text(ctx, 'N', cx + w / 2 - 14, cy + 13, { size: 11, color: C.muted, align: 'right', font: MONO });
-  }
-
-  function drawScale(ctx, x, y, dir, label, t, color, now) {
-    const w = 300, h = 92;
-
-    // 阴影 + 机身
-    ctx.save();
-    ctx.shadowColor = 'rgba(0,0,0,.55)';
-    ctx.shadowBlur = 22;
-    ctx.shadowOffsetY = 12;
-    rr(ctx, x, y - h / 2, w, h, 16);
-    ctx.fillStyle = '#0e1e2d';
-    ctx.fill();
-    ctx.restore();
-
-    const g = ctx.createLinearGradient(x, y - h / 2, x, y + h / 2);
-    g.addColorStop(0, '#20384c');
-    g.addColorStop(.42, '#152a3c');
-    g.addColorStop(1, '#0b1824');
-    rr(ctx, x, y - h / 2, w, h, 16);
-    ctx.fillStyle = g;
-    ctx.fill();
-    rr(ctx, x, y - h / 2, w, h, 16);
-    ctx.strokeStyle = 'rgba(255,255,255,.17)';
-    ctx.lineWidth = 1.5;
-    ctx.stroke();
-
-    // 顶部高光
-    ctx.save();
-    ctx.globalAlpha = .18;
-    ctx.strokeStyle = '#ffffff';
-    ctx.lineWidth = 1;
-    ctx.beginPath();
-    ctx.moveTo(x + 18, y - h / 2 + 3);
-    ctx.lineTo(x + w - 18, y - h / 2 + 3);
-    ctx.stroke();
-    ctx.restore();
-
-    // 尾部握把
-    const gx = dir === 1 ? x - 18 : x + w - 2;
-    rr(ctx, gx, y - 27, 20, 54, 9);
-    ctx.fillStyle = '#243c50';
-    ctx.fill();
-    ctx.strokeStyle = 'rgba(255,255,255,.15)';
-    ctx.stroke();
-
-    // 刻度窗
-    const ww = 224, wh = 44;
-    const wx = dir === 1 ? x + 58 : x + w - 58 - ww;
-    rr(ctx, wx, y - wh / 2, ww, wh, 10);
-    ctx.fillStyle = '#050e16';
-    ctx.fill();
-    ctx.strokeStyle = 'rgba(44,199,232,.22)';
-    ctx.lineWidth = 1;
-    ctx.stroke();
-
-    const innerL = wx + 16, innerW = ww - 32;
-    for (let i = 0; i <= 10; i++) {
-      const p = i / 10;
-      const tx = dir === 1 ? innerL + p * innerW : innerL + innerW - p * innerW;
-      const major = i % 2 === 0;
-      const th = major ? 10 : 5;
-      line(ctx, tx, y + wh / 2 - 5, tx, y + wh / 2 - 5 + th, major ? 'rgba(232,241,247,.55)' : 'rgba(232,241,247,.25)', 1);
-      if (major) {
-        text(ctx, String(i), tx, y + 10, { size: 8.5, color: 'rgba(232,241,247,.55)', align: 'center', font: MONO });
-      }
-    }
-
-    // 指针
-    const px = dir === 1 ? innerL + (t / 10) * innerW : innerL + innerW - (t / 10) * innerW;
-    ctx.save();
-    ctx.strokeStyle = C.red;
-    ctx.shadowColor = C.red;
-    ctx.shadowBlur = 10;
-    ctx.lineWidth = 2.2;
-    ctx.beginPath();
-    ctx.moveTo(px, y - wh / 2 + 4);
-    ctx.lineTo(px, y + wh / 2 - 4);
-    ctx.stroke();
-    ctx.fillStyle = C.red;
-    ctx.beginPath();
-    ctx.moveTo(px, y - wh / 2 + 3);
-    ctx.lineTo(px - 4, y - wh / 2 + 10);
-    ctx.lineTo(px + 4, y - wh / 2 + 10);
-    ctx.closePath();
-    ctx.fill();
-    ctx.restore();
-
-    // 标签
-    text(ctx, label, dir === 1 ? x + 27 : x + w - 27, y + 2,
-      { size: 23, weight: 800, color, align: dir === 1 ? 'left' : 'right' });
-
-    // 读数牌
-    drawReadoutPill(ctx, x + w / 2, y - 100, label, t, color);
-
-    // 弹簧与挂钩
-    const front = dir === 1 ? x + w : x;
-    const hookX = dir === 1 ? 630 + S.rigShift : 650 + S.rigShift;
-    const coilLen = Math.abs(hookX - front);
-    const n = 7;
-    ctx.save();
-    ctx.strokeStyle = '#9fb4c4';
-    ctx.lineWidth = 3;
-    ctx.lineJoin = 'round';
-    ctx.beginPath();
-    ctx.moveTo(front, y);
-    for (let i = 1; i <= n; i++) {
-      const cx = front + (dir === 1 ? 1 : -1) * (coilLen * i / n);
-      const cy = y + (i % 2 ? -8 : 8);
-      ctx.lineTo(cx, cy);
-    }
-    ctx.stroke();
-    ctx.restore();
-
-    line(ctx, dir === 1 ? hookX - 10 : hookX + 10, y, hookX, y, '#c9d6df', 2.5);
-
-    // 挂钩环
-    ctx.save();
-    ctx.strokeStyle = '#dce8f0';
-    ctx.lineWidth = 3;
-    ctx.shadowColor = 'rgba(220,232,240,.35)';
-    ctx.shadowBlur = 8;
-    ctx.beginPath();
-    if (dir === 1) ctx.arc(hookX, y, 9, 0.32, Math.PI * 2 - 0.32);
-    else ctx.arc(hookX, y, 9, Math.PI + 0.32, Math.PI * 3 - 0.32);
-    ctx.stroke();
-    ctx.restore();
-  }
-
-  function drawHand(ctx, x, y, dir, color, active, now) {
-    // 袖子
-    rr(ctx, x - dir * 34, y - 18, 46, 36, 12);
-    ctx.fillStyle = '#1b2f42';
-    ctx.fill();
-    ctx.strokeStyle = 'rgba(255,255,255,.14)';
-    ctx.lineWidth = 1;
-    ctx.stroke();
-
-    // 手掌
-    ctx.save();
-    ctx.fillStyle = C.skin;
-    ctx.strokeStyle = '#7a5a42';
-    ctx.lineWidth = 1.4;
-    ctx.beginPath();
-    ctx.ellipse(x, y, 17, 21, 0, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.stroke();
-
-    // 手指
-    for (let i = 0; i < 4; i++) {
-      const fx = dir === 1 ? x + 2 : x - 20;
-      rr(ctx, fx, y - 16 + i * 9, 18, 7, 3.5);
-      ctx.fillStyle = C.skin;
-      ctx.fill();
-      ctx.strokeStyle = '#7a5a42';
-      ctx.stroke();
-    }
-
-    // 拇指
-    ctx.beginPath();
-    ctx.ellipse(x - dir * 5, y + 15, 9, 6, dir * .4, 0, Math.PI * 2);
-    ctx.fillStyle = C.skin;
-    ctx.fill();
-    ctx.stroke();
-    ctx.restore();
-
-    if (active) {
-      ctx.save();
-      ctx.strokeStyle = color;
-      ctx.globalAlpha = .45;
-      ctx.lineWidth = 2;
-      ctx.shadowColor = color;
-      ctx.shadowBlur = 14;
-      ctx.beginPath();
-      ctx.arc(x, y, 32 + Math.sin(now * 5) * 3, 0, Math.PI * 2);
-      ctx.stroke();
-      ctx.restore();
-    }
-  }
-
-  /* ============================================================
-     6. 场景 A：对拉
-  ============================================================ */
-  function drawPull(ctx, now) {
-    drawBackdrop(ctx, 'a');
-    const y = 332;
-    const shift = S.tension / 10 * 26;
-    const rig = S.rigShift + (S.phase === 'pulling' ? Math.sin(now * 1.4) * 1.2 : 0);
-    const ax = 275 - shift + rig;
-    const bx = 705 + shift + rig;
-
-    drawTable(ctx, 452, 0);
-
-    // 阴影
-    ctx.save();
-    ctx.fillStyle = 'rgba(0,0,0,.32)';
-    ctx.beginPath();
-    ctx.ellipse(ax + 150, 456, 150, 12, 0, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.beginPath();
-    ctx.ellipse(bx + 150, 456, 150, 12, 0, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.restore();
-
-    drawScale(ctx, ax, y, 1, 'A', S.tension, C.a, now);
-    drawScale(ctx, bx, y, -1, 'B', S.tension, C.b, now);
-
-    // 挂钩连接
-    line(ctx, 630 + rig, y, 650 + rig, y, '#d9c7a3', 2.5);
-    ctx.save();
-    ctx.fillStyle = C.mint;
-    ctx.shadowColor = C.mint;
-    ctx.shadowBlur = 12;
-    ctx.beginPath();
-    ctx.arc(640 + rig, y, 3.2, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.restore();
-
-    // 手
-    drawHand(ctx, ax - 28, y, 1, C.a, S.who === 'a' && S.phase === 'pulling', now);
-    drawHand(ctx, bx + 328, y, -1, C.b, S.who === 'b' && S.phase === 'pulling', now);
-
-    // 力箭头
-    const len = 34 + S.tension / 10 * 142;
-    drawForceArrow(ctx, 640 + rig, 170, 1, len, C.a, 'B 对 A', '作用在 A 上', 'top');
-    drawForceArrow(ctx, 640 + rig, 494, -1, len, C.b, 'A 对 B', '作用在 B 上', 'bottom');
-
-    // 中间差值徽标
-    const badgeW = 156;
-    const liveBadge = S.tension > .1 || S.phase === 'released';
-    rr(ctx, 640 - badgeW / 2, 400, badgeW, 32, 16);
-    ctx.fillStyle = liveBadge ? 'rgba(91,226,176,.07)' : 'rgba(255,255,255,.035)';
-    ctx.fill();
-    ctx.strokeStyle = liveBadge ? 'rgba(91,226,176,.30)' : 'rgba(255,255,255,.12)';
-    ctx.lineWidth = 1;
-    ctx.stroke();
-    text(ctx, S.tension > .1 ? '读数差   0.0 N' : S.phase === 'released' ? '同时归零' : '等待对拉', 640, 416,
-      { size: 12.5, weight: 700, color: liveBadge ? C.mint : C.dim, align: 'center' });
-
-    // 谁先发力提示
-    if (S.who !== 'both' && S.phase === 'pulling') {
-      const label = S.who === 'a' ? 'A 先发力' : 'B 先发力';
-      const xx = S.who === 'a' ? ax - 28 : bx + 328;
-      text(ctx, label, xx, y + 58, { size: 11, color: S.who === 'a' ? C.a : C.b, align: 'center' });
-    } else if (S.phase === 'pulling') {
-      text(ctx, '同时发力', 640 + rig, 458, { size: 11, color: C.dim, align: 'center' });
-    }
-
-
-  }
-
-  function drawForceArrow(ctx, cx, y, dir, len, color, label, sub, side) {
-    if (S.tension < .08) {
-      ctx.save();
-      ctx.setLineDash([6, 8]);
-      line(ctx, cx - 50, y, cx + 50, y, 'rgba(255,255,255,.16)', 2);
-      ctx.restore();
-      text(ctx, S.phase === 'released' ? '已松手' : '还没有拉', cx, side === 'top' ? y - 22 : y + 22,
-        { size: 11, color: C.dim, align: 'center' });
-      return;
-    }
-    const x1 = cx - dir * len / 2;
-    const x2 = cx + dir * len / 2;
-    arrow(ctx, x1, y, x2, y, color, 5, 16);
-    const ly = side === 'top' ? y - 26 : y + 26;
-    const sy = side === 'top' ? y - 46 : y + 46;
-    text(ctx, label, cx, ly, { size: 14, weight: 700, color, align: 'center' });
-    text(ctx, sub, cx, sy, { size: 10.5, color: C.muted, align: 'center' });
-  }
-
-  /* ============================================================
-     7. 场景 B：拔河
+     7. 拔河
   ============================================================ */
   // 课堂模型：两队各 340 kg；主动后退方通过换步获得静摩擦驱动。
   // 简化约定：被拖动方的滑动摩擦力大小等于其最大静摩擦力。
@@ -1219,50 +813,8 @@
     GH = Math.max(1, graph.clientHeight);
     fit(graph, gctx, GW, GH);
     graphFrame();
-    if (S.mode === 'pull') drawPullGraph(now);
-    else if (S.mode === 'tug') drawTugGraph(now);
+    drawTugGraph(now);
 
-  }
-
-  // Signed components share the same ground reference: right is positive.
-  function signedAxes(maxF, tStart, tEnd, tickStep) {
-    const L = GW < 600 ? 56 : 72, R = 28, T = 36, B = 38;
-    const x = t => L + (t - tStart) / (tEnd - tStart) * (GW - L - R);
-    const y = f => T + (maxF - f) / (2 * maxF) * (GH - T - B);
-    for (let f = -maxF; f <= maxF; f += maxF / 2) {
-      line(gctx, L, y(f), GW - R, y(f), f === 0 ? 'rgba(220,238,250,.65)' : 'rgba(255,255,255,.10)', f === 0 ? 1.8 : 1);
-      text(gctx, (f > 0 ? '+' : '') + f, L - 10, y(f), {size:17,color:C.muted,align:'right',font:MONO});
-    }
-    line(gctx,L,T,L,GH-B,'rgba(220,238,250,.35)',1);
-    for(let t=Math.ceil(tStart/tickStep)*tickStep;t<=tEnd+1e-6;t+=tickStep){
-      line(gctx,x(t),T,x(t),GH-B,'rgba(255,255,255,.06)',1);
-      text(gctx,tickStep<1?t.toFixed(1):String(t),x(t),GH-17,{size:16,color:C.muted,align:'center',font:MONO});
-    }
-    text(gctx,'F / N',L,15,{size:17,color:C.text,font:MONO});
-    text(gctx,'t / s',GW-R,15,{size:16,color:C.muted,align:'right',font:MONO});
-    return {x,y,L,R,T,B};
-  }
-
-  function strokeForce(points, x, y, sign, color) {
-    gctx.save();gctx.beginPath();
-    points.forEach((p,i)=>i?gctx.lineTo(x(p.t),y(sign*p.f)):gctx.moveTo(x(p.t),y(sign*p.f)));
-    gctx.strokeStyle=color;gctx.lineWidth=3;gctx.lineJoin='round';gctx.lineCap='round';
-    gctx.shadowColor=color;gctx.shadowBlur=4;gctx.stroke();gctx.restore();
-  }
-
-  function drawPullGraph(now) {
-    const tEnd=Math.max(8,S.simT),tStart=Math.max(0,tEnd-8);
-    const {x,y,L,R,T,B}=signedAxes(10,tStart,tEnd,2);
-    const points=S.history.concat([{t:S.simT,f:S.tension}]).filter(p=>p.t>=tStart&&p.t<=tEnd);
-    if(points.length<2 || (S.simT<.12 && S.tension<.05)){
-      text(gctx,'开始拉动，观察正、负两条力曲线',GW/2,Math.max(T+22,y(0)-26),{size:GW<600?15:20,color:C.muted,align:'center'});return;
-    }
-    strokeForce(points,x,y,1,C.a);strokeForce(points,x,y,-1,C.b);
-    [1,-1].forEach(sign=>{gctx.beginPath();gctx.arc(x(S.simT),y(sign*S.tension),4,0,Math.PI*2);gctx.fillStyle=sign===1?C.a:C.b;gctx.fill();});
-    if(S.releaseAt>=tStart&&S.releaseAt<=tEnd){
-      gctx.save();gctx.setLineDash([5,5]);line(gctx,x(S.releaseAt),T,x(S.releaseAt),GH-B,'rgba(255,107,94,.65)',1.4);gctx.restore();
-      text(gctx,'松手',Math.min(x(S.releaseAt)+8,GW-R-45),T+16,{size:16,color:C.red});
-    }
   }
 
   function drawTugGraph(now) {
@@ -1295,163 +847,58 @@
 
 
   function buildControls() {
-    els.controls.classList.toggle('tug-controls', S.mode === 'tug');
-    if (S.mode === 'tug') { S.effortPercent = clamp(S.effortPercent, 0, 100); S.effort = tugEffortLimit() * S.effortPercent / 100; }
-    if (S.mode === 'pull') {
-      els.controls.innerHTML = `
-        <div class="ctrl-group grow">
-          <div class="ctrl-label"><span>拉力</span><output id="tensionOut">${fmt1(S.target)} N</output></div>
-          <input id="tension" type="range" min="0" max="10" step="0.1" value="${S.target}" aria-label="拉力">
-        </div>
-        <div class="ctrl-group">
-          <div class="ctrl-label"><span>谁先发力</span></div>
-          <div class="segmented" id="whoSeg">
-            <button type="button" data-who="a" class="${S.who === 'a' ? 'active' : ''}">A 先</button>
-            <button type="button" data-who="both" class="${S.who === 'both' ? 'active' : ''}">同时</button>
-            <button type="button" data-who="b" class="${S.who === 'b' ? 'active' : ''}">B 先</button>
+    S.effortPercent = clamp(S.effortPercent, 0, 100);
+    S.effort = tugEffortLimit() * S.effortPercent / 100;
+    els.controls.innerHTML = `
+      <div class="ctrl-group grow">
+        <div class="ctrl-label"><span>用力程度</span><output id="effortOut">${S.effortPercent}%</output></div>
+        <input id="effort" type="range" min="0" max="100" step="1" value="${S.effortPercent}" aria-label="用力程度" aria-valuetext="${S.effortPercent}%">
+        <div class="effort-endpoints"><span>0 N</span><span id="effortMaxEndpoint" title="两队中较大的最大静摩擦力">${fmtTugForce(tugEffortLimit())} N</span></div>
+        <div class="effort-friction-readout" role="group" aria-label="地面实际摩擦力">
+          <div class="friction-readout-title">地面实际摩擦力</div>
+          <div class="friction-readout-values">
+            <div class="friction-stat friction-stat-a"><span>甲队</span><output id="groundFrictionAOut" aria-label="地面对甲队的实际摩擦力">${fmtTugForce(tugPhysics().frictionA)} N</output></div>
+            <div class="friction-stat friction-stat-b"><span>乙队</span><output id="groundFrictionBOut" aria-label="地面对乙队的实际摩擦力">${fmtTugForce(tugPhysics().frictionB)} N</output></div>
           </div>
         </div>
-        <div class="ctrl-group">
-          <div class="ctrl-label"><span>动作</span></div>
-          <div class="btn-row">
-            <button class="btn primary" id="btnPull">开始拉</button>
-            <button class="btn icon" id="btnReset" title="重置（R）" aria-label="重置">↺</button>
-          </div>
+      </div>
+      <div class="ctrl-group grow">
+        <div class="ctrl-label"><span>甲队最大静摩擦</span><output id="fAOut">${S.fA} N</output></div>
+        <input id="fA" type="range" min="200" max="1000" step="20" value="${S.fA}" aria-label="甲队最大静摩擦">
+      </div>
+      <div class="ctrl-group grow">
+        <div class="ctrl-label"><span>乙队最大静摩擦</span><output id="fBOut">${S.fB} N</output></div>
+        <input id="fB" type="range" min="200" max="1000" step="20" value="${S.fB}" aria-label="乙队最大静摩擦">
+      </div>
+      <div class="ctrl-group">
+        <div class="ctrl-label"><span>动作</span></div>
+        <div class="btn-row">
+          <button class="btn primary" id="btnTug" disabled>暂停观察</button>
+          <button class="btn icon" id="btnReset" title="重置（R）" aria-label="重置">↺</button>
         </div>
-        <div class="hint-line">提示：先预测，再拉；改变条件，重复一次。</div>`;
+      </div>
+      <div class="ctrl-group tug-readout">
+        <span id="tugPhase" class="hint-line">拖动滑块即可开始</span>
+        <span id="tugTravel" class="hint-line">离起点：0.0 m</span>
+      </div>
+      <div class="hint-line">拖动滑块，拉力和运动立即变化。<br>拖到0后，运动中的两队会先减速再停下。<br>0表示不再主动加力，双方仍握着绳。</div>
+      <details class="tug-notes"><summary>实验说明</summary>
+        <p>脚下越不容易打滑，就越能使上劲。两队抓着同一根绳，运动时会一起向同一个方向移动。滑块两端显示0和两队中较大的最大静摩擦力。</p>
+        <p>为了方便比较，两队总质量同为340kg；绳子轻、拉紧且长度不变，最大静摩擦力等于滑动摩擦力。</p>
+      </details>`;
 
-      $('#tension').addEventListener('input', e => {
-        S.target = +e.target.value;
-        $('#tensionOut').textContent = fmt1(S.target) + ' N';
-        if (S.phase !== 'pulling') startPull(S.target);
-      });
-      $$('#whoSeg button').forEach(btn => {
-        btn.addEventListener('click', () => {
-          S.who = btn.dataset.who;
-          $$('#whoSeg button').forEach(x => x.classList.toggle('active', x === btn));
+    const refreshTug = () => {
+      syncTugEffortLimit();
+      S.tugRun = true;
+      syncTugForces(); refreshTugPresentation(); renderAll();
+    };
 
-        });
-      });
-      $('#btnPull').addEventListener('click', () => {
-        if (S.phase === 'pulling') releasePull();
-        else startPull(S.target || 4);
-      });
-      $('#btnReset').addEventListener('click', resetPull);
-      updatePullButton();
-    } else if (S.mode === 'tug') {
-      els.controls.innerHTML = `
-        <div class="ctrl-group grow">
-          <div class="ctrl-label"><span>用力程度</span><output id="effortOut">${S.effortPercent}%</output></div>
-          <input id="effort" type="range" min="0" max="100" step="1" value="${S.effortPercent}" aria-label="用力程度" aria-valuetext="${S.effortPercent}%">
-          <div class="effort-endpoints"><span>0 N</span><span id="effortMaxEndpoint" title="两队中较大的最大静摩擦力">${fmtTugForce(tugEffortLimit())} N</span></div>
-          <div class="effort-friction-readout" role="group" aria-label="地面实际摩擦力">
-            <div class="friction-readout-title">地面实际摩擦力</div>
-            <div class="friction-readout-values">
-              <div class="friction-stat friction-stat-a"><span>甲队</span><output id="groundFrictionAOut" aria-label="地面对甲队的实际摩擦力">${fmtTugForce(tugPhysics().frictionA)} N</output></div>
-              <div class="friction-stat friction-stat-b"><span>乙队</span><output id="groundFrictionBOut" aria-label="地面对乙队的实际摩擦力">${fmtTugForce(tugPhysics().frictionB)} N</output></div>
-            </div>
-          </div>
-        </div>
-        <div class="ctrl-group grow">
-          <div class="ctrl-label"><span>甲队最大静摩擦</span><output id="fAOut">${S.fA} N</output></div>
-          <input id="fA" type="range" min="200" max="1000" step="20" value="${S.fA}" aria-label="甲队最大静摩擦">
-        </div>
-        <div class="ctrl-group grow">
-          <div class="ctrl-label"><span>乙队最大静摩擦</span><output id="fBOut">${S.fB} N</output></div>
-          <input id="fB" type="range" min="200" max="1000" step="20" value="${S.fB}" aria-label="乙队最大静摩擦">
-        </div>
-        <div class="ctrl-group">
-          <div class="ctrl-label"><span>动作</span></div>
-          <div class="btn-row">
-            <button class="btn primary" id="btnTug" disabled>暂停观察</button>
-            <button class="btn icon" id="btnReset" title="重置（R）" aria-label="重置">↺</button>
-          </div>
-        </div>
-        <div class="ctrl-group tug-readout">
-          <span id="tugPhase" class="hint-line">拖动滑块即可开始</span>
-          <span id="tugTravel" class="hint-line">离起点：0.0 m</span>
-        </div>
-        <div class="hint-line">拖动滑块，拉力和运动立即变化。<br>拖到0后，运动中的两队会先减速再停下。<br>0表示不再主动加力，双方仍握着绳。</div>
-        <details class="tug-notes"><summary>实验说明</summary>
-          <p>脚下越不容易打滑，就越能使上劲。两队抓着同一根绳，运动时会一起向同一个方向移动。滑块两端显示0和两队中较大的最大静摩擦力。</p>
-          <p>为了方便比较，两队总质量同为340kg；绳子轻、拉紧且长度不变，最大静摩擦力等于滑动摩擦力。</p>
-        </details>`;
-
-      const refreshTug = () => {
-        syncTugEffortLimit();
-        S.tugRun = true;
-        syncTugForces(); refreshTugPresentation(); renderAll();
-      };
-
-      [['effort','effortOut','effortPercent'],['fA','fAOut','fA'],['fB','fBOut','fB']].forEach(([id,out,key])=>{
-        $('#'+id).addEventListener('input',e=>{S[key]=Number(e.target.value);$('#'+out).textContent=S[key]+(key==='effortPercent'?'%':' N');refreshTug();});
-      });
-      $('#btnTug').addEventListener('click', toggleTugPlayback);
-      $('#btnReset').addEventListener('click', resetTug);
-      syncTugEffortLimit(); syncTugReadout();
-    }
-  }
-
-  function updatePullButton() {
-    const btn = $('#btnPull');
-    if (!btn) return;
-    if (S.phase === 'pulling') {
-      btn.textContent = '松手';
-      btn.classList.add('release');
-    } else {
-      btn.textContent = '开始拉';
-      btn.classList.remove('release');
-    }
-  }
-
-  function startPull(target) {
-    S.target = clamp(target == null ? S.target : target, 0, 10);
-    if (S.target < .5) S.target = 4;
-    if (S.phase !== 'pulling') {
-      S.history = [];
-      S.simT = 0;
-      S.releaseAt = -1;
-      S.lastHist = 0;
-      S.motion = null;
-    }
-    S.phase = 'pulling';
-    setBadge('对拉中', C.a);
-    setCaption('');
-    updatePullButton();
-    const slider = $('#tension');
-    if (slider && +slider.value !== S.target) slider.value = S.target;
-    const out = $('#tensionOut');
-    if (out) out.textContent = fmt1(S.target) + ' N';
-  }
-
-  function releasePull() {
-    if (S.phase !== 'pulling') return;
-    S.phase = 'released';
-    S.releaseAt = S.simT;
-    flash('0.0 N', C.mint);
-    setBadge('已松手', C.red);
-    setCaption('松手：两条曲线同时归零。');
-    updatePullButton();
-
-  }
-
-
-
-  function resetPull() {
-    S.tension = 0;
-    S.target = 4;
-    S.phase = 'idle';
-    S.who = 'both';
-    S.motion = null;
-    S.simT = 0;
-    S.releaseAt = -1;
-    S.history = [{ t: 0, f: 0 }];
-    S.rigShift = 0;
-    buildControls();
-    setBadge('等待对拉', C.mint);
-    setCaption('');
-    els.flash.classList.remove('show');
-    updatePullButton();
+    [['effort','effortOut','effortPercent'],['fA','fAOut','fA'],['fB','fBOut','fB']].forEach(([id,out,key])=>{
+      $('#'+id).addEventListener('input',e=>{S[key]=Number(e.target.value);$('#'+out).textContent=S[key]+(key==='effortPercent'?'%':' N');refreshTug();});
+    });
+    $('#btnTug').addEventListener('click', toggleTugPlayback);
+    $('#btnReset').addEventListener('click', resetTug);
+    syncTugEffortLimit(); syncTugReadout();
   }
 
   function runTug() {
@@ -1472,61 +919,8 @@
   }
 
   /* ============================================================
-     13. 模式切换
-  ============================================================ */
-  function setChrome() {
-    if(S.mode==='pull'){
-      els.overline.textContent='MODULE 01 · 对拉实验';els.title.textContent='两把测力计，谁拉谁？';els.sub.textContent='改变“谁先发力”，读数会变吗？';
-      setGraphHead('实时数据 · F–t 曲线','向右为正，两力关于零线对称','<span class="la"><i></i>B 对 A（＋）</span><span class="lb"><i></i>A 对 B（−）</span>','');
-      $('#btnCsv').style.display='';setBadge(S.phase==='pulling'?'对拉中':'等待对拉',C.a);
-    }else{
-      els.overline.textContent='MODULE 02 · 拔河';els.title.textContent='拉力一样大，为什么有输赢？';els.sub.textContent='改变用力程度和地面条件，看看谁会被拖动。';
-      setGraphHead('地面支撑上限与实际拉力','色条：最大静摩擦 · 虚线：实际绳拉力','','');$('#btnCsv').style.display='none';setBadge('等待预测',C.mint);
-    }
-  }
-
-  function setMode(mode) {
-    S.mode=mode==='tug'?'tug':'pull';
-    $$('.tab').forEach(t=>t.classList.toggle('active',t.dataset.mode===S.mode));
-    if(S.mode==='pull'){
-      S.tension=0;S.phase='idle';S.simT=0;S.releaseAt=-1;S.history=[{t:0,f:0}];S.who='both';
-    }else{resetTugMotion(); S.effortPercent = 0; S.effort = 0;}
-    buildControls();setChrome();if(S.mode==='tug')refreshTugPresentation();else setCaption('');renderAll();
-  }
-
-  /* ============================================================
      14. 更新
   ============================================================ */
-  function updatePull(dt) {
-    if (S.phase === 'pulling') {
-      S.tension = damp(S.tension, S.target, 6.5, dt);
-      if (Math.abs(S.tension - S.target) < .01) S.tension = S.target;
-      S.simT += dt;
-
-    } else if (S.phase === 'released') {
-      S.tension = damp(S.tension, 0, 16, dt);
-      S.simT += dt;
-      if (S.tension < .03) {
-        S.tension = 0;
-        updatePullButton();
-      }
-    }
-
-    // 谁先发力的整体位移
-    const targetShift = S.who === 'a' ? -18 : S.who === 'b' ? 18 : 0;
-    S.rigShift = damp(S.rigShift, targetShift, 7, dt);
-
-    // 记录曲线
-    if ((S.phase === 'pulling' || S.phase === 'released') && S.now - S.lastHist > .04) {
-      S.lastHist = S.now;
-      S.history.push({ t: S.simT, f: S.tension });
-      const cut = S.simT - 12;
-      if (cut > 0) S.history = S.history.filter(p => p.t >= cut);
-    }
-
-
-  }
-
   function updateTug(dt) {
     if (!S.tugRun || S.tugPaused) return;
     let remaining = Math.max(0, dt);
@@ -1558,14 +952,7 @@
     fit(stage, sctx, W, closeView ? 520 : H);
     if (closeView) sctx.translate(0, -90);
     sctx.save();
-    // Enlarge the pull apparatus without changing its physical data or graph scale.
-    if (S.mode === 'pull' && window.innerWidth > 980) {
-      sctx.translate(W / 2, H / 2 + 12);
-      sctx.scale(1.12, 1.12);
-      sctx.translate(-W / 2, -H / 2);
-    }
-    if (S.mode === 'pull') drawPull(sctx, S.now);
-    else if (S.mode === 'tug') drawTug(sctx, S.now);
+    drawTug(sctx, S.now);
 
     sctx.restore();
     drawGraph(S.now);
@@ -1584,8 +971,7 @@
     S.last = ts;
     dt = clamp(dt, 0, .05);
 
-    if (S.mode === 'pull') updatePull(dt);
-    else if (S.mode === 'tug') updateTug(dt);
+    updateTug(dt);
 
 
     renderAll();
@@ -1599,22 +985,8 @@
   }
 
   /* ============================================================
-     15. CSV / 全屏 / 键盘
+     15. 全屏 / 键盘
   ============================================================ */
-  function exportCsv() {
-    if (S.mode !== 'pull') return;
-    const rows = [['time_s', 'F_B_on_A_N_right_positive', 'F_A_on_B_N_right_positive']];
-    S.history.forEach(p => rows.push([p.t.toFixed(3), p.f.toFixed(2), (-p.f).toFixed(2)]));
-    rows.push([S.simT.toFixed(3), S.tension.toFixed(2), (-S.tension).toFixed(2)]);
-    const csv = '\ufeff' + rows.map(r => r.join(',')).join('\r\n');
-    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(blob);
-    a.download = `对拉实验_${new Date().toISOString().slice(0, 10)}.csv`;
-    a.click();
-    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
-  }
-
   function toggleFull() {
     if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
     else document.exitFullscreen?.();
@@ -1625,72 +997,27 @@
     if (tag === 'input' || tag === 'button' || tag === 'textarea' || tag === 'select') return;
     if (e.code === 'Space') {
       e.preventDefault();
-      if (S.mode === 'pull') {
-        if (S.phase === 'pulling') releasePull();
-        else startPull(S.target || 4);
-      } else if (S.mode === 'tug') {
         toggleTugPlayback();
-      }
     } else if (e.key === 'r' || e.key === 'R') {
-      if (S.mode === 'pull') resetPull();
-      else if (S.mode === 'tug') resetTug();
-
-    } else if (e.key === '1') setMode('pull');
-    else if (e.key === '2') setMode('tug');
+      resetTug();
+    }
     else if (e.key === 'f' || e.key === 'F') toggleFull();
   });
 
   /* ============================================================
      16. 截图预设（供课件截图使用）
   ============================================================ */
-  function makeHistory(flatF, dropAt) {
-    const arr = [];
-    for (let t = 0; t <= 6; t += .05) {
-      let f = 0;
-      if (t > .35) f = flatF;
-      if (dropAt != null && t >= dropAt) f = 0;
-      arr.push({ t: +t.toFixed(2), f });
-    }
-    return arr;
-  }
-
   function applyShot(name) {
     S.paused = true;
     S.now = 3.2;
-    $$('.tab').forEach(t => t.classList.toggle('active',
-      t.dataset.mode === (name === 'pull' || name === 'release' ? 'pull' : 'tug')));
-    if (name === 'pull' || name === 'release') {
-      S.mode = 'pull';
-      S.tension = name === 'release' ? 0 : 4;
-      S.target = 4;
-      S.phase = name === 'release' ? 'released' : 'pulling';
-      S.simT = 6;
-      S.releaseAt = name === 'release' ? 4.5 : -1;
-      S.history = makeHistory(4, name === 'release' ? 4.5 : null);
-      if (name === 'release') {
-        S.history = S.history.filter(p => p.t < 4.5).concat(
-          [4.55, 4.6, 4.7, 4.8, 5, 5.3, 5.7, 6].map(t => ({ t, f: 4 * Math.exp(-t * 8) }))
-        );
-      }
-      S.who = 'both';
-      buildControls(); setChrome();
-      els.overline.textContent = 'MODULE 01 · 对拉实验';
-      els.title.textContent = '两把测力计，谁拉谁？';
-      els.sub.textContent = '改变“谁先发力”，读数会变吗？';
-      setBadge(name === 'release' ? '已松手' : '对拉中', name === 'release' ? C.red : C.a);
-      setCaption('');
-      $('#btnPull').textContent = name === 'release' ? '开始拉' : '松手';
-    } else if (name === 'tug' || name === 'tug2' || name === 'tug-hold') {
-      S.mode = 'tug';
-      S.fA = name === 'tug2' ? 500 : 800;
-      S.fB = name === 'tug2' ? 800 : name === 'tug-hold' ? 800 : 500;
-      resetTugMotion(); S.tugRun = true; S.effortPercent = 75; syncTugEffortLimit();
-      updateTug(TUG.previewTime);
-      const r = tugResult();
-      buildControls(); setChrome();
-      setBadge(r.label, r.color);
-      setCaption(r.detail);
-    }
+    S.fA = name === 'tug2' ? 500 : 800;
+    S.fB = name === 'tug2' ? 800 : name === 'tug-hold' ? 800 : 500;
+    resetTugMotion(); S.tugRun = true; S.effortPercent = 75; syncTugEffortLimit();
+    updateTug(TUG.previewTime);
+    const r = tugResult();
+    buildControls();
+    setBadge(r.label, r.color);
+    setCaption(r.detail);
 
     renderAll();
   }
@@ -1698,17 +1025,14 @@
   /* ============================================================
      17. 初始化
   ============================================================ */
-  $$('.tab').forEach(t => t.addEventListener('click', () => setMode(t.dataset.mode)));
-  $('#btnCsv').addEventListener('click', exportCsv);
   $('#btnFull').addEventListener('click', toggleFull);
 
   const params = new URLSearchParams(location.search);
-  const modeParam = params.get('mode');
   const shot = params.get('shot');
-  if (['pull','release','tug','tug2','tug-hold'].includes(shot)) {
+  if (['tug','tug2','tug-hold'].includes(shot)) {
     applyShot(shot);
   } else {
-    setMode(['pull', 'tug'].includes(modeParam) ? modeParam : 'pull');
+    resetTug();
     requestAnimationFrame(loop);
   }
 
@@ -1716,7 +1040,7 @@
   window.addEventListener('resize', () => { if (S.paused) renderAll(); });
 
   // 暴露少量调试接口，方便课堂排查
-  window.__N3 = { S, setMode, startPull, releasePull, runTug, resetPull, resetTug, tugResult, tugPhysics, updateTug, resetTugMotion, toggleTugPlayback, TUG };
+  window.__N3 = { S, runTug, resetTug, tugResult, tugPhysics, updateTug, resetTugMotion, toggleTugPlayback, TUG };
 })();
 </script>
 </body>
