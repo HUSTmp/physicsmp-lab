@@ -1,0 +1,1219 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>齿轮传动动画：为什么齿数 × 转数相等？</title>
+<style>
+  :root {
+    --bg: #f4f7fb;
+    --card: #ffffff;
+    --border: #e2e8f0;
+    --text: #0f172a;
+    --muted: #64748b;
+    --front: #d97706;
+    --front-soft: #fef3c7;
+    --front-line: #f59e0b;
+    --rear: #2563eb;
+    --rear-soft: #dbeafe;
+    --rear-line: #3b82f6;
+    --chain: #0f766e;
+    --chain-soft: #ccfbf1;
+    --accent: #0f172a;
+    --danger: #e11d48;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    padding: 14px;
+  }
+
+  .app {
+    max-width: 1080px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 4px 2px;
+  }
+
+  .title-wrap h1 {
+    font-size: clamp(1.1rem, 2.2vw, 1.45rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--text);
+  }
+
+  .title-wrap p {
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  .core-badge {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--chain);
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+    overflow: hidden;
+  }
+
+  .stage-wrap {
+    position: relative;
+    width: 100%;
+    height: clamp(270px, 44vw, 410px);
+    background:
+      radial-gradient(circle at 22% 50%, rgba(245, 158, 11, 0.06), transparent 45%),
+      radial-gradient(circle at 78% 50%, rgba(37, 99, 235, 0.06), transparent 45%),
+      #fbfdff;
+  }
+
+  canvas#simCanvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .stage-tip {
+    position: absolute;
+    left: 12px;
+    bottom: 10px;
+    background: rgba(255, 255, 255, 0.92);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 5px 10px;
+    font-size: 0.76rem;
+    color: var(--muted);
+    backdrop-filter: blur(6px);
+    pointer-events: none;
+  }
+
+  .stage-tip b {
+    color: var(--danger);
+  }
+
+  .formula-strip {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr auto 1fr;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 14px;
+    background: #f8fafc;
+    border-top: 1px solid var(--border);
+  }
+
+  .stat-box {
+    border-radius: 12px;
+    padding: 10px 12px;
+    text-align: center;
+    border: 1px solid transparent;
+    transition: transform 0.15s ease;
+  }
+
+  .stat-box.front {
+    background: var(--front-soft);
+    border-color: #fde68a;
+  }
+
+  .stat-box.rear {
+    background: var(--rear-soft);
+    border-color: #bfdbfe;
+  }
+
+  .stat-box.chain {
+    background: var(--chain-soft);
+    border-color: #99f6e4;
+  }
+
+  .stat-label {
+    font-size: 0.76rem;
+    font-weight: 700;
+    margin-bottom: 2px;
+  }
+
+  .stat-box.front .stat-label { color: #b45309; }
+  .stat-box.rear .stat-label { color: #1d4ed8; }
+  .stat-box.chain .stat-label { color: #0f766e; }
+
+  .stat-eq {
+    font-size: clamp(0.88rem, 1.8vw, 1.08rem);
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    color: var(--text);
+  }
+
+  .stat-sub {
+    font-size: 0.74rem;
+    color: #475569;
+    margin-top: 2px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .eq-sign {
+    font-size: 1.45rem;
+    font-weight: 900;
+    color: #475569;
+    user-select: none;
+  }
+
+  .controls-card {
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .btn {
+    border: 1px solid var(--border);
+    background: #fff;
+    color: var(--text);
+    border-radius: 10px;
+    padding: 8px 13px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    user-select: none;
+  }
+
+  .btn:hover {
+    background: #f1f5f9;
+    border-color: #cbd5e1;
+  }
+
+  .btn:active {
+    transform: scale(0.97);
+  }
+
+  .btn-primary {
+    background: var(--text);
+    color: #fff;
+    border-color: var(--text);
+  }
+
+  .btn-primary:hover {
+    background: #1e293b;
+  }
+
+  .btn-step {
+    background: #f0fdfa;
+    color: #0f766e;
+    border-color: #99f6e4;
+  }
+
+  .btn-step:hover {
+    background: #ccfbf1;
+  }
+
+  .btn-preset {
+    padding: 6px 10px;
+    font-size: 0.78rem;
+    border-radius: 999px;
+  }
+
+  .btn-preset.active {
+    background: var(--rear);
+    color: #fff;
+    border-color: var(--rear);
+  }
+
+  .spacer {
+    flex: 1;
+    min-width: 8px;
+  }
+
+  .sliders-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .slider-group {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 10px 12px;
+  }
+
+  .slider-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-size: 0.82rem;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+
+  .slider-head .val {
+    font-variant-numeric: tabular-nums;
+    font-weight: 800;
+  }
+
+  .slider-head .val.front { color: var(--front); }
+  .slider-head .val.rear { color: var(--rear); }
+  .slider-head .val.chain { color: var(--chain); }
+
+  input[type="range"] {
+    width: 100%;
+    cursor: pointer;
+    accent-color: var(--text);
+  }
+
+  input[type="range"].front-range { accent-color: var(--front); }
+  input[type="range"].rear-range { accent-color: var(--rear); }
+  input[type="range"].chain-range { accent-color: var(--chain); }
+
+  .toggles-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding-top: 4px;
+    border-top: 1px dashed var(--border);
+  }
+
+  .toggle-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    font-size: 0.82rem;
+    color: #334155;
+  }
+
+  .toggle-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    user-select: none;
+  }
+
+  .toggle-label input {
+    width: 15px;
+    height: 15px;
+    accent-color: var(--chain);
+    cursor: pointer;
+  }
+
+  .preset-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .preset-title {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--muted);
+    margin-right: 2px;
+  }
+
+  .explain-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 12px;
+  }
+
+  .explain-card {
+    padding: 14px 16px;
+  }
+
+  .explain-card h2 {
+    font-size: 0.94rem;
+    font-weight: 800;
+    margin-bottom: 8px;
+    color: var(--text);
+  }
+
+  .steps {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 0.84rem;
+    color: #334155;
+  }
+
+  .step-item {
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+  }
+
+  .step-num {
+    flex-shrink: 0;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #e2e8f0;
+    color: #0f172a;
+    font-size: 0.72rem;
+    font-weight: 800;
+    display: grid;
+    place-items: center;
+    margin-top: 2px;
+  }
+
+  .bike-result {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 10px 12px;
+    font-size: 0.84rem;
+    color: #1e293b;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .bike-result .big-v {
+    font-size: 1.2rem;
+    font-weight: 900;
+    color: var(--rear);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .mono {
+    font-variant-numeric: tabular-nums;
+    font-weight: 700;
+  }
+
+  @media (max-width: 780px) {
+    .formula-strip {
+      grid-template-columns: 1fr;
+      gap: 6px;
+    }
+    .eq-sign {
+      text-align: center;
+      line-height: 1;
+      font-size: 1.15rem;
+    }
+    .sliders-grid {
+      grid-template-columns: 1fr;
+    }
+    .explain-grid {
+      grid-template-columns: 1fr;
+    }
+    .stage-tip {
+      display: none;
+    }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <nav style="margin-bottom:12px"><a style="color:#0f766e" href="../modules/mechanics.html">← 返回力学模块</a> · <a style="color:#0f766e" href="../index.html">PhysicsMP Lab 首页</a></nav>
+  <header>
+    <div class="title-wrap">
+      <h1>自行车齿轮传动动画：为什么 N₁ × n₁ = N₂ × n₂ ？</h1>
+      <p>核心直觉：同一根链条不会伸缩，链轮每拨动 <b>1 节</b>链条，飞轮就一定被拉动 <b>1 个齿</b></p>
+    </div>
+    <div class="core-badge" id="ratioBadge">传动比 N₁ : N₂ = 48 : 24 = 2 : 1</div>
+  </header>
+
+  <section class="card">
+    <div class="stage-wrap" id="stageWrap">
+      <canvas id="simCanvas"></canvas>
+      <div class="stage-tip"><b>红色标记齿</b>表示起点；<b>高亮圆点</b>会随链条同步走动，方便逐节计数</div>
+    </div>
+
+    <div class="formula-strip">
+      <div class="stat-box front">
+        <div class="stat-label">链轮（前齿轮 · 主动轮）</div>
+        <div class="stat-eq" id="frontFormula">48 × 0.00 = 0.0</div>
+        <div class="stat-sub" id="frontSub">齿数 N₁ = 48 · 已转 n₁ = 0.00 圈</div>
+      </div>
+      <div class="eq-sign">=</div>
+      <div class="stat-box chain">
+        <div class="stat-label">链条走过的总节数（关键桥梁）</div>
+        <div class="stat-eq" id="chainFormula">0.0 节链条</div>
+        <div class="stat-sub" id="chainSub">整数已咬合：0 个齿（同速线运动）</div>
+      </div>
+      <div class="eq-sign">=</div>
+      <div class="stat-box rear">
+        <div class="stat-label">飞轮（后齿轮）</div>
+        <div class="stat-eq" id="rearFormula">24 × 0.00 = 0.0</div>
+        <div class="stat-sub" id="rearSub">齿数 N₂ = 24 · 已转 n₂ = 0.00 圈</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card controls-card">
+    <div class="toolbar">
+      <button class="btn btn-primary" id="playBtn" type="button">▶ 播放动画</button>
+      <button class="btn btn-step" id="stepToothBtn" type="button">+1 齿（逐节看）</button>
+      <button class="btn btn-step" id="stepHalfBtn" type="button">链轮 +半圈</button>
+      <button class="btn btn-step" id="stepTurnBtn" type="button">链轮 +1 圈</button>
+      <button class="btn" id="resetBtn" type="button">↺ 清零重置</button>
+      <div class="spacer"></div>
+      <div class="preset-bar">
+        <span class="preset-title">预设：</span>
+        <button class="btn btn-preset" data-n1="12" data-n2="6" data-rpm="0.4" type="button">极简数齿 12:6</button>
+        <button class="btn btn-preset active" data-n1="48" data-n2="24" data-rpm="0.4" type="button">题目(1) 48:24</button>
+        <button class="btn btn-preset" data-n1="48" data-n2="12" data-rpm="0.3" type="button">高速档 48:12</button>
+        <button class="btn btn-preset" data-n1="24" data-n2="36" data-rpm="0.4" type="button">爬坡档 24:36</button>
+      </div>
+    </div>
+
+    <div class="sliders-grid">
+      <div class="slider-group">
+        <div class="slider-head">
+          <span>链轮齿数 N₁（前齿轮）</span>
+          <span class="val front" id="n1Val">48 齿</span>
+        </div>
+        <input class="front-range" id="n1Slider" type="range" min="8" max="52" step="1" value="48" />
+      </div>
+
+      <div class="slider-group">
+        <div class="slider-head">
+          <span>飞轮齿数 N₂</span>
+          <span class="val rear" id="n2Val">24 齿</span>
+        </div>
+        <input class="rear-range" id="n2Slider" type="range" min="6" max="40" step="1" value="24" />
+      </div>
+
+      <div class="slider-group">
+        <div class="slider-head">
+          <span>演示转速（慢放便于观察）</span>
+          <span class="val chain" id="speedVal">0.40 r/s</span>
+        </div>
+        <input class="chain-range" id="speedSlider" type="range" min="0.1" max="1.5" step="0.05" value="0.4" />
+      </div>
+    </div>
+
+    <div class="toggles-row">
+      <div class="toggle-group">
+        <label class="toggle-label">
+          <input type="checkbox" id="showArcs" checked />
+          显示已转圈数进度环
+        </label>
+        <label class="toggle-label">
+          <input type="checkbox" id="showPulse" checked />
+          高亮链条同步标记节
+        </label>
+        <label class="toggle-label">
+          <input type="checkbox" id="showLabels" checked />
+          显示齿数与箭头标注
+        </label>
+      </div>
+      <div style="font-size:0.78rem; color:#64748b;">
+        提示：点 <b>「极简数齿 12:6」</b> 再连点 <b>「+1 齿」</b>，最容易肉眼数清！
+      </div>
+    </div>
+  </section>
+
+  <section class="explain-grid">
+    <div class="card explain-card">
+      <h2>给学生讲解的三句话</h2>
+      <div class="steps">
+        <div class="step-item">
+          <span class="step-num">1</span>
+          <div><b>看链条：</b>链条是死连在一起的，同一时间内，链条在上端往左走了多少<b>节</b>，飞轮就必须拉过去多少<b>节</b>（不会堆积，也不会拉断）。</div>
+        </div>
+        <div class="step-item">
+          <span class="step-num">2</span>
+          <div><b>数齿数：</b>齿轮每转 1 圈，会拨过 <b>N</b> 个齿（对应 N 节链条）；如果转了 <b>n</b> 圈，总共拨过的链条节数就是 <b>N × n</b>。</div>
+        </div>
+        <div class="step-item">
+          <span class="step-num">3</span>
+          <div><b>得等式：</b>既然两边对同一根链条拨过的节数完全一样，所以一定有 <span class="mono" style="color:#0f766e;">N₁ × n₁ = N₂ × n₂</span>（齿数少的一边，必须转得更快才能赶上链条！）。</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card explain-card">
+      <h2>联动题目计算（周长 C = 2 m）</h2>
+      <div class="bike-result" id="bikeCalcBox">
+        <div>假设踏板（链轮）转速固定为题目值 <span class="mono">n₁ = 1.5 r/s</span>：</div>
+        <div>飞轮转速 <span class="mono" id="calcN2">n₂ = n₁ × (48 ÷ 24) = 3.00 r/s</span></div>
+        <div>后轮与飞轮<b>同轴</b>，转速同样是 <span class="mono" id="calcWheel">3.00 r/s</span></div>
+        <div>行驶速度 <span class="big-v" id="calcSpeed">v = C × n₂ = 6.00 m/s</span></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+(() => {
+
+  const canvas = document.getElementById('simCanvas');
+  const ctx = canvas.getContext('2d');
+  const stageWrap = document.getElementById('stageWrap');
+
+  const playBtn = document.getElementById('playBtn');
+  const stepToothBtn = document.getElementById('stepToothBtn');
+  const stepHalfBtn = document.getElementById('stepHalfBtn');
+  const stepTurnBtn = document.getElementById('stepTurnBtn');
+  const resetBtn = document.getElementById('resetBtn');
+
+  const n1Slider = document.getElementById('n1Slider');
+  const n2Slider = document.getElementById('n2Slider');
+  const speedSlider = document.getElementById('speedSlider');
+  const n1Val = document.getElementById('n1Val');
+  const n2Val = document.getElementById('n2Val');
+  const speedVal = document.getElementById('speedVal');
+
+  const showArcsEl = document.getElementById('showArcs');
+  const showPulseEl = document.getElementById('showPulse');
+  const showLabelsEl = document.getElementById('showLabels');
+
+  const ratioBadge = document.getElementById('ratioBadge');
+  const frontFormula = document.getElementById('frontFormula');
+  const frontSub = document.getElementById('frontSub');
+  const chainFormula = document.getElementById('chainFormula');
+  const chainSub = document.getElementById('chainSub');
+  const rearFormula = document.getElementById('rearFormula');
+  const rearSub = document.getElementById('rearSub');
+
+  const calcN2 = document.getElementById('calcN2');
+  const calcWheel = document.getElementById('calcWheel');
+  const calcSpeed = document.getElementById('calcSpeed');
+
+  const presetBtns = Array.from(document.querySelectorAll('.btn-preset'));
+
+  // Core simulation state: track total teeth traveled by the chain (positive = clockwise gears)
+  const state = {
+    N1: 48,
+    N2: 24,
+    speedRps: 0.40,
+    teethPassed: 0,      // Exact shared chain displacement in tooth units!
+    targetTeeth: null,   // For smooth step animations
+    playing: false,
+    flashTimer: 0,
+    lastIntTooth: 0
+  };
+
+  let rafId = null;
+  let lastTime = 0;
+
+  function gcd(a, b) {
+    a = Math.abs(Math.round(a));
+    b = Math.abs(Math.round(b));
+    while (b !== 0) {
+      const t = b;
+      b = a % b;
+      a = t;
+    }
+    return a || 1;
+  }
+
+  function resizeCanvas() {
+    const rect = stageWrap.getBoundingClientRect();
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.max(1, Math.floor(rect.width * dpr));
+    canvas.height = Math.max(1, Math.floor(rect.height * dpr));
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    draw();
+  }
+
+  function updateUI() {
+    const { N1, N2, speedRps, teethPassed } = state;
+    const n1 = teethPassed / N1;
+    const n2 = teethPassed / N2;
+    const g = gcd(N1, N2);
+
+    n1Val.textContent = `${N1} 齿`;
+    n2Val.textContent = `${N2} 齿`;
+    speedVal.textContent = `${speedRps.toFixed(2)} r/s`;
+    ratioBadge.textContent = `传动比 N₁ : N₂ = ${N1} : ${N2} = ${N1 / g} : ${N2 / g}`;
+
+    frontFormula.textContent = `${N1} × ${n1.toFixed(2)} = ${teethPassed.toFixed(1)}`;
+    frontSub.textContent = `齿数 N₁ = ${N1} · 已转 n₁ = ${n1.toFixed(2)} 圈`;
+
+    chainFormula.textContent = `${teethPassed.toFixed(1)} 节链条`;
+    chainSub.textContent = `已咬合整数：${Math.floor(teethPassed + 1e-6)} 个齿（同速线运动）`;
+
+    rearFormula.textContent = `${N2} × ${n2.toFixed(2)} = ${teethPassed.toFixed(1)}`;
+    rearSub.textContent = `齿数 N₂ = ${N2} · 已转 n₂ = ${n2.toFixed(2)} 圈`;
+
+    // Problem calculation (pedal fixed at 1.5 r/s, wheel circumference = 2 m)
+    const problemPedal = 1.5;
+    const problemN2 = problemPedal * (N1 / N2);
+    const problemV = 2 * problemN2;
+    calcN2.textContent = `n₂ = 1.5 × (${N1} ÷ ${N2}) = ${problemN2.toFixed(2)} r/s`;
+    calcWheel.textContent = `${problemN2.toFixed(2)} r/s`;
+    calcSpeed.textContent = `v = 2 m × ${problemN2.toFixed(2)} r/s = ${problemV.toFixed(2)} m/s`;
+
+    playBtn.textContent = state.playing ? '⏸ 暂停动画' : '▶ 播放动画';
+  }
+
+  // Geometry helper for two gears connected by an open belt/chain (common pitch p)
+  function getGeometry(w, h) {
+    const padX = Math.max(46, w * 0.08);
+    const padY = Math.max(38, h * 0.13);
+    const maxCenterSpan = w - padX * 2;
+    const maxRadiusAllowed = (h - padY * 2) * 0.48;
+
+    const maxN = Math.max(state.N1, state.N2);
+    // Desired tooth pitch so that both gears fit comfortably with clear teeth
+    let pitch = Math.min(
+      (maxRadiusAllowed * 2 * Math.PI) / maxN,
+      (maxCenterSpan * 0.36 * 2 * Math.PI) / (state.N1 + state.N2)
+    );
+    pitch = Math.max(6.2, Math.min(26, pitch));
+
+    const r1 = (state.N1 * pitch) / (2 * Math.PI); // Rear (freewheel, left) OR Front (chainring, right)?
+    const r2 = (state.N2 * pitch) / (2 * Math.PI);
+    // Match textbook diagram: Rear Freewheel on LEFT (blue), Front Chainring on RIGHT (orange)!
+    // So in screen coordinates:
+    // Left circle = Rear (飞轮 N2, radius r2)
+    // Right circle = Front (链轮 N1, radius r1)
+    const minGap = Math.max(65, Math.min(w * 0.28, 220));
+    const totalSpan = Math.min(maxCenterSpan, r1 + r2 + minGap);
+    const cxRear = w * 0.5 - totalSpan * 0.5 + (r2 - r1) * 0.22;
+    const cxFront = cxRear + Math.max(r1 + r2 + 44, totalSpan - Math.max(r1, r2) * 0.1);
+
+    // Clamp cleanly inside canvas
+    const shift = (w - (cxFront + r1 + (cxRear - r2))) * 0.5;
+    const xRear = cxRear + shift;
+    const xFront = cxFront + shift;
+    const cy = h * 0.52;
+
+    return { xRear, xFront, cy, rRear: r2, rFront: r1, pitch };
+  }
+
+  // Draw a sprocket/gear centered at (x, y)
+  function drawGear(x, y, radius, teeth, angle, colorMain, colorLight, colorStroke, isFront) {
+    const toothH = Math.max(4, Math.min(11, (2 * Math.PI * radius / teeth) * 0.38));
+    const outerR = radius + toothH * 0.55;
+    const rootR = radius - toothH * 0.55;
+
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.rotate(angle);
+
+    // Gear teeth silhouette
+    ctx.beginPath();
+    const step = (Math.PI * 2) / teeth;
+    for (let i = 0; i < teeth; i++) {
+      const a0 = i * step;
+      const a1 = a0 + step * 0.18;
+      const a2 = a0 + step * 0.34;
+      const a3 = a0 + step * 0.66;
+      const a4 = a0 + step * 0.82;
+      if (i === 0) {
+        ctx.moveTo(Math.cos(a0) * rootR, Math.sin(a0) * rootR);
+      } else {
+        ctx.lineTo(Math.cos(a0) * rootR, Math.sin(a0) * rootR);
+      }
+      ctx.lineTo(Math.cos(a1) * rootR, Math.sin(a1) * rootR);
+      ctx.lineTo(Math.cos(a2) * outerR, Math.sin(a2) * outerR);
+      ctx.lineTo(Math.cos(a3) * outerR, Math.sin(a3) * outerR);
+      ctx.lineTo(Math.cos(a4) * rootR, Math.sin(a4) * rootR);
+    }
+    ctx.closePath();
+    ctx.fillStyle = colorLight;
+    ctx.fill();
+    ctx.lineWidth = 1.6;
+    ctx.strokeStyle = colorStroke;
+    ctx.stroke();
+
+    // Inner rim
+    const innerR = Math.max(10, rootR * 0.72);
+    ctx.beginPath();
+    ctx.arc(0, 0, innerR, 0, Math.PI * 2);
+    ctx.fillStyle = '#ffffff';
+    ctx.fill();
+    ctx.lineWidth = 1.5;
+    ctx.strokeStyle = colorStroke;
+    ctx.stroke();
+
+    // Spokes
+    const spokeCount = isFront ? 5 : 4;
+    ctx.strokeStyle = colorMain;
+    ctx.lineWidth = Math.max(2, Math.min(4.5, innerR * 0.12));
+    ctx.globalAlpha = 0.35;
+    for (let i = 0; i < spokeCount; i++) {
+      const a = (i * Math.PI * 2) / spokeCount;
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.lineTo(Math.cos(a) * innerR, Math.sin(a) * innerR);
+      ctx.stroke();
+    }
+    ctx.globalAlpha = 1;
+
+    // Reference tooth marker (at -PI/2 initially so it starts right at the top!)
+    const refAngle = -Math.PI / 2;
+    ctx.beginPath();
+    ctx.moveTo(0, 0);
+    ctx.lineTo(Math.cos(refAngle) * (outerR + 2), Math.sin(refAngle) * (outerR + 2));
+    ctx.lineWidth = 2.6;
+    ctx.strokeStyle = '#e11d48';
+    ctx.stroke();
+
+    ctx.beginPath();
+    ctx.arc(Math.cos(refAngle) * (radius), Math.sin(refAngle) * (radius), Math.max(3.5, Math.min(6, toothH * 0.65)), 0, Math.PI * 2);
+    ctx.fillStyle = '#e11d48';
+    ctx.fill();
+
+    // Center hub
+    ctx.beginPath();
+    ctx.arc(0, 0, Math.max(6, Math.min(12, rootR * 0.18)), 0, Math.PI * 2);
+    ctx.fillStyle = colorMain;
+    ctx.fill();
+    ctx.beginPath();
+    ctx.arc(0, 0, Math.max(2.5, Math.min(4.5, rootR * 0.07)), 0, Math.PI * 2);
+    ctx.fillStyle = '#fff';
+    ctx.fill();
+
+    ctx.restore();
+  }
+
+  // Build exact open tangent chain path points sampled by arc length
+  function buildChainPath(geom) {
+    const { xRear, xFront, cy, rRear, rFront } = geom;
+    const dx = xFront - xRear;
+    const d = Math.abs(dx);
+    // External tangent angle alpha
+    const sinA = Math.max(-0.98, Math.min(0.98, (rFront - rRear) / d));
+    const alpha = Math.asin(sinA);
+
+    // Angle convention (screen coords, y down):
+    // Clockwise motion: TOP tangent moves RIGHT->LEFT (from Front to Rear)
+    // Wait: if wheel rotates COUNTER-CLOCKWISE (so bicycle moves left -> forward),
+    // TOP moves RIGHT->LEFT! Matches textbook diagram (飞轮 left, 链轮 right).
+    // Let's make BOTH gears rotate COUNTER-CLOCKWISE:
+    // Top chain moves LEFT (from chainring at right to freewheel at left),
+    // Bottom chain moves RIGHT (from freewheel back to chainring).
+    const topFrontAngle = -Math.PI / 2 - alpha;
+    const topRearAngle = -Math.PI / 2 - alpha;
+    const botRearAngle = Math.PI / 2 + alpha;
+    const botFrontAngle = Math.PI / 2 + alpha;
+
+    const pTF = { x: xFront + Math.cos(topFrontAngle) * rFront, y: cy + Math.sin(topFrontAngle) * rFront };
+    const pTR = { x: xRear + Math.cos(topRearAngle) * rRear, y: cy + Math.sin(topRearAngle) * rRear };
+    const pBR = { x: xRear + Math.cos(botRearAngle) * rRear, y: cy + Math.sin(botRearAngle) * rRear };
+    const pBF = { x: xFront + Math.cos(botFrontAngle) * rFront, y: cy + Math.sin(botFrontAngle) * rFront };
+
+    const topLen = Math.hypot(pTR.x - pTF.x, pTR.y - pTF.y);
+    const botLen = Math.hypot(pBF.x - pBR.x, pBF.y - pBR.y);
+
+    // Arc lengths going CCW
+    let rearArcSweep = topRearAngle - botRearAngle;
+    while (rearArcSweep <= 0) rearArcSweep += Math.PI * 2;
+    const rearArcLen = rearArcSweep * rRear;
+
+    let frontArcSweep = botFrontAngle - topFrontAngle;
+    while (frontArcSweep <= 0) frontArcSweep += Math.PI * 2;
+    const frontArcLen = frontArcSweep * rFront;
+
+    // Wait: CCW from botFrontAngle to topFrontAngle goes through 0 (right side)!
+    const rearStart = topRearAngle;
+    const rearSweep = -(Math.PI + 2 * alpha); // negative angle = CCW
+    const rearLen = Math.abs(rearSweep) * rRear;
+
+    const frontStart = botFrontAngle;
+    const frontSweep = -(Math.PI - 2 * alpha); // negative angle = CCW through right side
+    const frontLen = Math.abs(frontSweep) * rFront;
+
+    const totalLen = topLen + rearLen + botLen + frontLen;
+
+    function sample(s) {
+      let u = s % totalLen;
+      if (u < 0) u += totalLen;
+
+      // 1) Top straight: Front -> Rear (moving left!)
+      if (u < topLen) {
+        const t = u / topLen;
+        return {
+          x: pTF.x + (pTR.x - pTF.x) * t,
+          y: pTF.y + (pTR.y - pTF.y) * t,
+          ang: Math.atan2(pTR.y - pTF.y, pTR.x - pTF.x),
+          seg: 'top'
+        };
+      }
+      u -= topLen;
+
+      // 2) Rear arc (CCW, around left side)
+      if (u < rearLen) {
+        const t = u / rearLen;
+        const a = rearStart + rearSweep * t;
+        return {
+          x: xRear + Math.cos(a) * rRear,
+          y: cy + Math.sin(a) * rRear,
+          ang: a - Math.PI / 2,
+          seg: 'rear'
+        };
+      }
+      u -= rearLen;
+
+      // 3) Bottom straight: Rear -> Front (moving right!)
+      if (u < botLen) {
+        const t = u / botLen;
+        return {
+          x: pBR.x + (pBF.x - pBR.x) * t,
+          y: pBR.y + (pBF.y - pBR.y) * t,
+          ang: Math.atan2(pBF.y - pBR.y, pBF.x - pBR.x),
+          seg: 'bot'
+        };
+      }
+      u -= botLen;
+
+      // 4) Front arc (CCW, around right side)
+      const t = u / frontLen;
+      const a = frontStart + frontSweep * t;
+      return {
+        x: xFront + Math.cos(a) * rFront,
+        y: cy + Math.sin(a) * rFront,
+        ang: a - Math.PI / 2,
+        seg: 'front'
+      };
+    }
+
+    return { totalLen, topLen, botLen, pTF, pTR, pBR, pBF, sample };
+  }
+
+  function drawProgressArc(x, y, radius, turns, color, label) {
+    const ringR = radius + 19;
+    const fullTurns = Math.floor(turns + 1e-6);
+    const frac = turns - fullTurns;
+
+    // Background track
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(x, y, ringR, 0, Math.PI * 2);
+    ctx.strokeStyle = 'rgba(148, 163, 184, 0.22)';
+    ctx.lineWidth = 4.5;
+    ctx.stroke();
+
+    // Completed turns tint if >= 1
+    if (fullTurns > 0) {
+      ctx.beginPath();
+      ctx.arc(x, y, ringR, 0, Math.PI * 2);
+      ctx.strokeStyle = color;
+      ctx.globalAlpha = 0.22;
+      ctx.lineWidth = 4.5;
+      ctx.stroke();
+      ctx.globalAlpha = 1;
+    }
+
+    // Active CCW arc from top (-PI/2)
+    if (frac > 0.002) {
+      ctx.beginPath();
+      ctx.arc(x, y, ringR, -Math.PI / 2, -Math.PI / 2 - frac * Math.PI * 2, true);
+      ctx.strokeStyle = color;
+      ctx.lineWidth = 4.5;
+      ctx.lineCap = 'round';
+      ctx.stroke();
+    }
+
+    // Label pill below gear
+    ctx.font = '700 12px "Inter", "PingFang SC", sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    const text = `${label}: ${turns.toFixed(2)} 圈`;
+    const tw = ctx.measureText(text).width + 14;
+    const py = y + ringR + 18;
+    ctx.fillStyle = '#ffffff';
+    ctx.strokeStyle = color;
+    ctx.lineWidth = 1.2;
+    ctx.beginPath();
+    ctx.roundRect(x - tw / 2, py - 10, tw, 20, 999);
+    ctx.fill();
+    ctx.stroke();
+    ctx.fillStyle = color;
+    ctx.fillText(text, x, py + 0.5);
+    ctx.restore();
+  }
+
+  function draw() {
+    const rect = stageWrap.getBoundingClientRect();
+    const w = rect.width;
+    const h = rect.height;
+    ctx.clearRect(0, 0, w, h);
+
+    const geom = getGeometry(w, h);
+    const { xRear, xFront, cy, rRear, rFront, pitch } = geom;
+
+    // Angles: CCW rotation so top chain moves right -> left
+    const angleFront = -(state.teethPassed / state.N1) * Math.PI * 2;
+    const angleRear = -(state.teethPassed / state.N2) * Math.PI * 2;
+
+    // Draw subtle rear wheel rim ghost behind freewheel to reinforce bicycle context
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(xRear, cy, Math.min(h * 0.44, Math.max(rRear + 34, 88)), 0, Math.PI * 2);
+    ctx.strokeStyle = 'rgba(148, 163, 184, 0.22)';
+    ctx.setLineDash([6, 6]);
+    ctx.lineWidth = 2;
+    ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.restore();
+
+    // Gears
+    drawGear(xRear, cy, rRear, state.N2, angleRear, '#2563eb', '#eff6ff', '#3b82f6', false);
+    drawGear(xFront, cy, rFront, state.N1, angleFront, '#d97706', '#fffbeb', '#f59e0b', true);
+
+    // Chain loop
+    const chain = buildChainPath(geom);
+    const linkCount = Math.max(12, Math.round(chain.totalLen / pitch));
+    const actualPitch = chain.totalLen / linkCount;
+    const offset = (state.teethPassed * actualPitch) % chain.totalLen;
+
+    // Subtle chain centerline
+    ctx.save();
+    ctx.beginPath();
+    ctx.moveTo(chain.pTF.x, chain.pTF.y);
+    ctx.lineTo(chain.pTR.x, chain.pTR.y);
+    ctx.moveTo(chain.pBR.x, chain.pBR.y);
+    ctx.lineTo(chain.pBF.x, chain.pBF.y);
+    ctx.strokeStyle = '#cbd5e1';
+    ctx.lineWidth = 3;
+    ctx.stroke();
+    ctx.restore();
+
+    // Draw individual chain links
+    const markEvery = Math.max(1, state.N2 <= 10 ? 3 : 6);
+    for (let i = 0; i < linkCount; i++) {
+      const s = i * actualPitch + offset;
+      const pt = chain.sample(s);
+      const isMarked = showPulseEl.checked && (i % markEvery === 0);
+
+      ctx.save();
+      ctx.translate(pt.x, pt.y);
+      ctx.rotate(pt.ang);
+
+      // Link plate
+      const lw = Math.max(4.5, Math.min(11, actualPitch * 0.72));
+      const lh = Math.max(3, Math.min(6, actualPitch * 0.34));
+      ctx.fillStyle = isMarked ? '#0f766e' : '#334155';
+      ctx.beginPath();
+      ctx.roundRect(-lw / 2, -lh / 2, lw, lh, lh / 2);
+      ctx.fill();
+
+      // Link pin
+      ctx.fillStyle = isMarked ? '#5eead4' : '#e2e8f0';
+      ctx.beginPath();
+      ctx.arc(0, 0, Math.max(1.2, lh * 0.25), 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    // Contact point flash rings when a tooth clicks past!
+    const flash = Math.max(0, state.flashTimer);
+    const topContactPts = [
+      { x: chain.pTF.x, y: chain.pTF.y, c: '#d97706' },
+      { x: chain.pTR.x, y: chain.pTR.y, c: '#2563eb' }
+    ];
+    for (const p of topContactPts) {
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, 4.5 + flash * 8, 0, Math.PI * 2);
+      ctx.fillStyle = p.c;
+      ctx.globalAlpha = 0.22 + flash * 0.55;
+      ctx.fill();
+      ctx.globalAlpha = 1;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, 3.8, 0, Math.PI * 2);
+      ctx.fillStyle = '#fff';
+      ctx.fill();
+      ctx.lineWidth = 2;
+      ctx.strokeStyle = p.c;
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    // Progress arcs
+    if (showArcsEl.checked) {
+      drawProgressArc(xRear, cy, rRear, state.teethPassed / state.N2, '#2563eb', '飞轮');
+      drawProgressArc(xFront, cy, rFront, state.teethPassed / state.N1, '#d97706', '链轮');
+    }
+
+    // Labels & direction arrow
+    if (showLabelsEl.checked) {
+      const midX = (chain.pTF.x + chain.pTR.x) * 0.5;
+      const midY = (chain.pTF.y + chain.pTR.y) * 0.5 - 22;
+
+      ctx.save();
+      ctx.font = '700 12px "Inter", "PingFang SC", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#0f766e';
+      ctx.fillText('← 链条同速运动：每节一一咬合 ←', midX, midY);
+
+      // Center tooth badges inside gears
+      ctx.font = '800 13px "Inter", "PingFang SC", sans-serif';
+      ctx.fillStyle = '#1d4ed8';
+      ctx.fillText(`飞轮`, xRear, cy - 16);
+      ctx.font = '700 11px "Inter", "PingFang SC", sans-serif';
+      ctx.fillText(`${state.N2} 齿`, xRear, cy + 20);
+
+      ctx.font = '800 13px "Inter", "PingFang SC", sans-serif';
+      ctx.fillStyle = '#b45309';
+      ctx.fillText(`链轮`, xFront, cy - 16);
+      ctx.font = '700 11px "Inter", "PingFang SC", sans-serif';
+      ctx.fillText(`${state.N1} 齿`, xFront, cy + 20);
+      ctx.restore();
+    }
+  }
+
+  function tick(now) {
+    if (!lastTime) lastTime = now;
+    const dt = Math.min(0.05, (now - lastTime) / 1000);
+    lastTime = now;
+
+    if (state.flashTimer > 0) {
+      state.flashTimer = Math.max(0, state.flashTimer - dt * 3.5);
+    }
+
+    if (state.targetTeeth !== null) {
+      const diff = state.targetTeeth - state.teethPassed;
+      const speed = Math.max(1.5, Math.abs(diff) * 6.5);
+      if (Math.abs(diff) <= speed * dt) {
+        state.teethPassed = state.targetTeeth;
+        state.targetTeeth = null;
+        state.flashTimer = 1;
+      } else {
+        state.teethPassed += Math.sign(diff) * speed * dt;
+      }
+    } else if (state.playing) {
+      state.teethPassed += state.N1 * state.speedRps * dt;
+    }
+
+    const curInt = Math.floor(state.teethPassed + 1e-6);
+    if (curInt > state.lastIntTooth) {
+      state.lastIntTooth = curInt;
+      state.flashTimer = 0.75;
+    }
+
+    updateUI();
+    draw();
+    rafId = requestAnimationFrame(tick);
+  }
+
+  function startLoop() {
+    if (rafId) cancelAnimationFrame(rafId);
+    lastTime = 0;
+    rafId = requestAnimationFrame(tick);
+  }
+
+  function syncPresetActive() {
+    presetBtns.forEach(btn => {
+      const match = Number(btn.dataset.n1) === state.N1 && Number(btn.dataset.n2) === state.N2;
+      btn.classList.toggle('active', match);
+    });
+  }
+
+  // Event listeners
+  playBtn.addEventListener('click', () => {
+    state.targetTeeth = null;
+    state.playing = !state.playing;
+    updateUI();
+  });
+
+  stepToothBtn.addEventListener('click', () => {
+    state.playing = false;
+    state.targetTeeth = Math.round(state.teethPassed) + 1;
+    updateUI();
+  });
+
+  stepHalfBtn.addEventListener('click', () => {
+    state.playing = false;
+    state.targetTeeth = state.teethPassed + state.N1 * 0.5;
+    updateUI();
+  });
+
+  stepTurnBtn.addEventListener('click', () => {
+    state.playing = false;
+    state.targetTeeth = state.teethPassed + state.N1;
+    updateUI();
+  });
+
+  resetBtn.addEventListener('click', () => {
+    state.playing = false;
+    state.targetTeeth = null;
+    state.teethPassed = 0;
+    state.lastIntTooth = 0;
+    state.flashTimer = 0;
+    updateUI();
+    draw();
+  });
+
+  n1Slider.addEventListener('input', () => {
+    state.N1 = Number(n1Slider.value);
+    syncPresetActive();
+    updateUI();
+    draw();
+  });
+
+  n2Slider.addEventListener('input', () => {
+    state.N2 = Number(n2Slider.value);
+    syncPresetActive();
+    updateUI();
+    draw();
+  });
+
+  speedSlider.addEventListener('input', () => {
+    state.speedRps = Number(speedSlider.value);
+    updateUI();
+  });
+
+  [showArcsEl, showPulseEl, showLabelsEl].forEach(el => {
+    el.addEventListener('change', draw);
+  });
+
+  presetBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.N1 = Number(btn.dataset.n1);
+      state.N2 = Number(btn.dataset.n2);
+      state.speedRps = Number(btn.dataset.rpm);
+      n1Slider.value = String(state.N1);
+      n2Slider.value = String(state.N2);
+      speedSlider.value = String(state.speedRps);
+      state.teethPassed = 0;
+      state.lastIntTooth = 0;
+      state.targetTeeth = null;
+      state.playing = false;
+      syncPresetActive();
+      updateUI();
+      draw();
+    });
+  });
+
+  window.addEventListener('resize', resizeCanvas);
+  resizeCanvas();
+  updateUI();
+  startLoop();
+})();
+</script>
+</body>
+</html>
