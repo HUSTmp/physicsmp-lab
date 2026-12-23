@@ -3,24 +3,21 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>齿轮传动动画：为什么齿数 × 转数相等？</title>
+<title>自行车齿轮传动 · PhysicsMP Lab</title>
+<link rel="stylesheet" href="../assets/kinematics.css">
 <style>
   :root {
-    --bg: #f4f7fb;
-    --card: #ffffff;
-    --border: #e2e8f0;
-    --text: #0f172a;
-    --muted: #64748b;
-    --front: #d97706;
-    --front-soft: #fef3c7;
-    --front-line: #f59e0b;
-    --rear: #2563eb;
-    --rear-soft: #dbeafe;
-    --rear-line: #3b82f6;
-    --chain: #0f766e;
-    --chain-soft: #ccfbf1;
-    --accent: #0f172a;
-    --danger: #e11d48;
+    --card: var(--panel);
+    --border: var(--line);
+    --front: var(--amber);
+    --front-soft: #302820;
+    --front-line: var(--amber);
+    --rear: var(--blue);
+    --rear-soft: #172d48;
+    --rear-line: var(--blue);
+    --chain: var(--mint);
+    --chain-soft: #12332f;
+    --danger: var(--red);
   }
 
   * {
@@ -34,18 +31,26 @@
     background: var(--bg);
     color: var(--text);
     line-height: 1.5;
-    padding: 14px;
+
   }
 
   .app {
-    max-width: 1080px;
+    width: min(1080px, 100% - 28px);
+    padding: 20px 0 32px;
     margin: 0 auto;
     display: flex;
     flex-direction: column;
     gap: 12px;
   }
 
-  header {
+  .top-actions > a { display: inline-block; }
+  .quiet-button:hover { color: var(--mint); }
+  @media (max-width: 540px) {
+    .brand { gap: 6px; font-size: 12px; }
+    .topbar { padding: 0 12px; }
+  }
+
+  .app header {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -55,7 +60,7 @@
   }
 
   .title-wrap h1 {
-    font-size: clamp(1.1rem, 2.2vw, 1.45rem);
+    font-size: clamp(1.3rem, 2.5vw, 2rem);
     font-weight: 800;
     letter-spacing: -0.02em;
     color: var(--text);
@@ -93,7 +98,7 @@
     background:
       radial-gradient(circle at 22% 50%, rgba(245, 158, 11, 0.06), transparent 45%),
       radial-gradient(circle at 78% 50%, rgba(37, 99, 235, 0.06), transparent 45%),
-      #fbfdff;
+      #0d1724;
   }
 
   canvas#simCanvas {
@@ -106,7 +111,7 @@
     position: absolute;
     left: 12px;
     bottom: 10px;
-    background: rgba(255, 255, 255, 0.92);
+    background: rgba(17, 29, 43, 0.92);
     border: 1px solid var(--border);
     border-radius: 10px;
     padding: 5px 10px;
@@ -126,7 +131,7 @@
     align-items: center;
     gap: 8px;
     padding: 12px 14px;
-    background: #f8fafc;
+    background: #0e1926;
     border-top: 1px solid var(--border);
   }
 
@@ -140,17 +145,17 @@
 
   .stat-box.front {
     background: var(--front-soft);
-    border-color: #fde68a;
+    border-color: #705238;
   }
 
   .stat-box.rear {
     background: var(--rear-soft);
-    border-color: #bfdbfe;
+    border-color: #34567e;
   }
 
   .stat-box.chain {
     background: var(--chain-soft);
-    border-color: #99f6e4;
+    border-color: #306056;
   }
 
   .stat-label {
@@ -159,9 +164,9 @@
     margin-bottom: 2px;
   }
 
-  .stat-box.front .stat-label { color: #b45309; }
-  .stat-box.rear .stat-label { color: #1d4ed8; }
-  .stat-box.chain .stat-label { color: #0f766e; }
+  .stat-box.front .stat-label { color: #ffc278; }
+  .stat-box.rear .stat-label { color: #87b7fa; }
+  .stat-box.chain .stat-label { color: #73e3bd; }
 
   .stat-eq {
     font-size: clamp(0.88rem, 1.8vw, 1.08rem);
@@ -172,7 +177,7 @@
 
   .stat-sub {
     font-size: 0.74rem;
-    color: #475569;
+    color: #bacada;
     margin-top: 2px;
     font-variant-numeric: tabular-nums;
   }
@@ -180,7 +185,7 @@
   .eq-sign {
     font-size: 1.45rem;
     font-weight: 900;
-    color: #475569;
+    color: #bacada;
     user-select: none;
   }
 
@@ -200,7 +205,7 @@
 
   .btn {
     border: 1px solid var(--border);
-    background: #fff;
+    background: #182739;
     color: var(--text);
     border-radius: 10px;
     padding: 8px 13px;
@@ -215,8 +220,8 @@
   }
 
   .btn:hover {
-    background: #f1f5f9;
-    border-color: #cbd5e1;
+    background: #223448;
+    border-color: #48607a;
   }
 
   .btn:active {
@@ -224,23 +229,23 @@
   }
 
   .btn-primary {
-    background: var(--text);
-    color: #fff;
-    border-color: var(--text);
+    background: var(--mint);
+    color: #10241e;
+    border-color: var(--mint);
   }
 
   .btn-primary:hover {
-    background: #1e293b;
+    background: #91eed1;
   }
 
   .btn-step {
-    background: #f0fdfa;
-    color: #0f766e;
-    border-color: #99f6e4;
+    background: #14312e;
+    color: #73e3bd;
+    border-color: #306056;
   }
 
   .btn-step:hover {
-    background: #ccfbf1;
+    background: #20493f;
   }
 
   .btn-preset {
@@ -251,7 +256,7 @@
 
   .btn-preset.active {
     background: var(--rear);
-    color: #fff;
+    color: #0a111d;
     border-color: var(--rear);
   }
 
@@ -267,7 +272,7 @@
   }
 
   .slider-group {
-    background: #f8fafc;
+    background: #0e1926;
     border: 1px solid var(--border);
     border-radius: 12px;
     padding: 10px 12px;
@@ -316,7 +321,7 @@
     flex-wrap: wrap;
     gap: 14px;
     font-size: 0.82rem;
-    color: #334155;
+    color: #c5d3df;
   }
 
   .toggle-label {
@@ -371,7 +376,7 @@
     flex-direction: column;
     gap: 6px;
     font-size: 0.84rem;
-    color: #334155;
+    color: #c5d3df;
   }
 
   .step-item {
@@ -385,8 +390,8 @@
     width: 20px;
     height: 20px;
     border-radius: 50%;
-    background: #e2e8f0;
-    color: #0f172a;
+    background: #293e52;
+    color: #e8eff5;
     font-size: 0.72rem;
     font-weight: 800;
     display: grid;
@@ -395,12 +400,12 @@
   }
 
   .bike-result {
-    background: #f8fafc;
+    background: #0e1926;
     border: 1px solid var(--border);
     border-radius: 12px;
     padding: 10px 12px;
     font-size: 0.84rem;
-    color: #1e293b;
+    color: #d6e3ef;
     display: flex;
     flex-direction: column;
     gap: 6px;
@@ -441,11 +446,15 @@
 </style>
 </head>
 <body>
+<nav class="topbar" aria-label="网站导航">
+  <a class="brand" href="../index.html"><span class="brand-mark">P</span><span>PhysicsMP <b>Lab</b></span></a>
+  <div class="top-actions"><a class="quiet-button" href="../modules/mechanics.html">← 返回力学模块</a></div>
+</nav>
 <div class="app">
-  <nav style="margin-bottom:12px"><a style="color:#0f766e" href="../modules/mechanics.html">← 返回力学模块</a> · <a style="color:#0f766e" href="../index.html">PhysicsMP Lab 首页</a></nav>
   <header>
     <div class="title-wrap">
-      <h1>自行车齿轮传动动画：为什么 N₁ × n₁ = N₂ × n₂ ？</h1>
+      <div class="eyebrow">圆周运动 / 自行车齿轮传动</div>
+      <h1>为什么 N₁ × n₁ = N₂ × n₂？</h1>
       <p>核心直觉：同一根链条不会伸缩，链轮每拨动 <b>1 节</b>链条，飞轮就一定被拉动 <b>1 个齿</b></p>
     </div>
     <div class="core-badge" id="ratioBadge">传动比 N₁ : N₂ = 48 : 24 = 2 : 1</div>
@@ -536,7 +545,7 @@
           显示齿数与箭头标注
         </label>
       </div>
-      <div style="font-size:0.78rem; color:#64748b;">
+      <div style="font-size:0.78rem; color:#9eafbf;">
         提示：点 <b>「极简数齿 12:6」</b> 再连点 <b>「+1 齿」</b>，最容易肉眼数清！
       </div>
     </div>
@@ -556,7 +565,7 @@
         </div>
         <div class="step-item">
           <span class="step-num">3</span>
-          <div><b>得等式：</b>既然两边对同一根链条拨过的节数完全一样，所以一定有 <span class="mono" style="color:#0f766e;">N₁ × n₁ = N₂ × n₂</span>（齿数少的一边，必须转得更快才能赶上链条！）。</div>
+          <div><b>得等式：</b>既然两边对同一根链条拨过的节数完全一样，所以一定有 <span class="mono" style="color:#73e3bd;">N₁ × n₁ = N₂ × n₂</span>（齿数少的一边，必须转得更快才能赶上链条！）。</div>
         </div>
       </div>
     </div>
@@ -752,7 +761,7 @@
     const innerR = Math.max(10, rootR * 0.72);
     ctx.beginPath();
     ctx.arc(0, 0, innerR, 0, Math.PI * 2);
-    ctx.fillStyle = '#ffffff';
+    ctx.fillStyle = '#111d2b';
     ctx.fill();
     ctx.lineWidth = 1.5;
     ctx.strokeStyle = colorStroke;
@@ -778,12 +787,12 @@
     ctx.moveTo(0, 0);
     ctx.lineTo(Math.cos(refAngle) * (outerR + 2), Math.sin(refAngle) * (outerR + 2));
     ctx.lineWidth = 2.6;
-    ctx.strokeStyle = '#e11d48';
+    ctx.strokeStyle = '#ff6978';
     ctx.stroke();
 
     ctx.beginPath();
     ctx.arc(Math.cos(refAngle) * (radius), Math.sin(refAngle) * (radius), Math.max(3.5, Math.min(6, toothH * 0.65)), 0, Math.PI * 2);
-    ctx.fillStyle = '#e11d48';
+    ctx.fillStyle = '#ff6978';
     ctx.fill();
 
     // Center hub
@@ -944,7 +953,7 @@
     const text = `${label}: ${turns.toFixed(2)} 圈`;
     const tw = ctx.measureText(text).width + 14;
     const py = y + ringR + 18;
-    ctx.fillStyle = '#ffffff';
+    ctx.fillStyle = '#111d2b';
     ctx.strokeStyle = color;
     ctx.lineWidth = 1.2;
     ctx.beginPath();
@@ -981,8 +990,8 @@
     ctx.restore();
 
     // Gears
-    drawGear(xRear, cy, rRear, state.N2, angleRear, '#2563eb', '#eff6ff', '#3b82f6', false);
-    drawGear(xFront, cy, rFront, state.N1, angleFront, '#d97706', '#fffbeb', '#f59e0b', true);
+    drawGear(xRear, cy, rRear, state.N2, angleRear, '#87b7fa', '#172d48', '#689fe9', false);
+    drawGear(xFront, cy, rFront, state.N1, angleFront, '#ffc278', '#302820', '#efa957', true);
 
     // Chain loop
     const chain = buildChainPath(geom);
@@ -997,7 +1006,7 @@
     ctx.lineTo(chain.pTR.x, chain.pTR.y);
     ctx.moveTo(chain.pBR.x, chain.pBR.y);
     ctx.lineTo(chain.pBF.x, chain.pBF.y);
-    ctx.strokeStyle = '#cbd5e1';
+    ctx.strokeStyle = '#53677f';
     ctx.lineWidth = 3;
     ctx.stroke();
     ctx.restore();
@@ -1016,13 +1025,13 @@
       // Link plate
       const lw = Math.max(4.5, Math.min(11, actualPitch * 0.72));
       const lh = Math.max(3, Math.min(6, actualPitch * 0.34));
-      ctx.fillStyle = isMarked ? '#0f766e' : '#334155';
+      ctx.fillStyle = isMarked ? '#73e3bd' : '#91a5bb';
       ctx.beginPath();
       ctx.roundRect(-lw / 2, -lh / 2, lw, lh, lh / 2);
       ctx.fill();
 
       // Link pin
-      ctx.fillStyle = isMarked ? '#5eead4' : '#e2e8f0';
+      ctx.fillStyle = isMarked ? '#103a32' : '#223448';
       ctx.beginPath();
       ctx.arc(0, 0, Math.max(1.2, lh * 0.25), 0, Math.PI * 2);
       ctx.fill();
@@ -1032,8 +1041,8 @@
     // Contact point flash rings when a tooth clicks past!
     const flash = Math.max(0, state.flashTimer);
     const topContactPts = [
-      { x: chain.pTF.x, y: chain.pTF.y, c: '#d97706' },
-      { x: chain.pTR.x, y: chain.pTR.y, c: '#2563eb' }
+      { x: chain.pTF.x, y: chain.pTF.y, c: '#ffc278' },
+      { x: chain.pTR.x, y: chain.pTR.y, c: '#87b7fa' }
     ];
     for (const p of topContactPts) {
       ctx.save();
@@ -1055,30 +1064,30 @@
 
     // Progress arcs
     if (showArcsEl.checked) {
-      drawProgressArc(xRear, cy, rRear, state.teethPassed / state.N2, '#2563eb', '飞轮');
-      drawProgressArc(xFront, cy, rFront, state.teethPassed / state.N1, '#d97706', '链轮');
+      drawProgressArc(xRear, cy, rRear, state.teethPassed / state.N2, '#87b7fa', '飞轮');
+      drawProgressArc(xFront, cy, rFront, state.teethPassed / state.N1, '#ffc278', '链轮');
     }
 
     // Labels & direction arrow
     if (showLabelsEl.checked) {
-      const midX = (chain.pTF.x + chain.pTR.x) * 0.5;
-      const midY = (chain.pTF.y + chain.pTR.y) * 0.5 - 22;
+      const midX = w < 650 ? w / 2 : (chain.pTF.x + chain.pTR.x) * 0.5;
+      const midY = w < 650 ? 21 : (chain.pTF.y + chain.pTR.y) * 0.5 - 22;
 
       ctx.save();
       ctx.font = '700 12px "Inter", "PingFang SC", sans-serif';
       ctx.textAlign = 'center';
-      ctx.fillStyle = '#0f766e';
+      ctx.fillStyle = '#73e3bd';
       ctx.fillText('← 链条同速运动：每节一一咬合 ←', midX, midY);
 
       // Center tooth badges inside gears
       ctx.font = '800 13px "Inter", "PingFang SC", sans-serif';
-      ctx.fillStyle = '#1d4ed8';
+      ctx.fillStyle = '#87b7fa';
       ctx.fillText(`飞轮`, xRear, cy - 16);
       ctx.font = '700 11px "Inter", "PingFang SC", sans-serif';
       ctx.fillText(`${state.N2} 齿`, xRear, cy + 20);
 
       ctx.font = '800 13px "Inter", "PingFang SC", sans-serif';
-      ctx.fillStyle = '#b45309';
+      ctx.fillStyle = '#ffc278';
       ctx.fillText(`链轮`, xFront, cy - 16);
       ctx.font = '700 11px "Inter", "PingFang SC", sans-serif';
       ctx.fillText(`${state.N1} 齿`, xFront, cy + 20);
